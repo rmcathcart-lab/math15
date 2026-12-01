@@ -39,7 +39,7 @@
     s = String(s == null ? '' : s);
     s = s.replace(/\\(left|right|middle|bigl|bigr|Bigl|Bigr|big|Big)\b\.?/g, '').replace(/\\displaystyle|\\textstyle/g, '');
     s = s.replace(/^\s*(\\text\{)?\s*(domain|range)\s*\}?\s*[:=]?\s*/i, '').replace(/^\s*[DR]\s*[:=]\s*/, '');
-    s = s.replace(/\\text\{\s*all real numbers\s*\}|all\s+real\s+numbers/ig, '\\mathbb{R}');
+    s = s.replace(/\\text\{\s*all\s*real\s*numbers?\s*\}|\ball\s*real(?:s\b|\s*numbers?\b)/ig, '\\mathbb{R}'); // also "allrealnumbers": a math box drops typed spaces
     s = s.replace(/\\text\{([^}]*)\}/g, ' $1 ').replace(/\\mathrm\{([^}]*)\}/g, '$1').replace(/\\operatorname\{([^}]*)\}/g, '$1');
     s = s.replace(/\\lbrace|\\\{/g, '{').replace(/\\rbrace|\\\}/g, '}').replace(/\\lbrack/g, '[').replace(/\\rbrack/g, ']').replace(/\\lparen/g, '(').replace(/\\rparen/g, ')');
     s = s.replace(/\\mathbb\{([RWNIZQ])\}|\\mathbb([RWNIZQ])|ℝ/g, function (m, a, b) { return ' @' + (a || b || 'R') + ' '; });

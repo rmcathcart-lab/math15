@@ -49,6 +49,7 @@
     var s = String(resp == null ? '' : resp).replace(/\\text\{([^}]*)\}|\\mathrm\{([^}]*)\}|\\textrm\{([^}]*)\}/g, function (m, a, b, c) { return ' ' + (a || b || c) + ' '; })
       .replace(/\\(left|right)\b\.?/g, '').replace(/\\[,;:! ]|~|\\quad|\\qquad/g, ' ').replace(/[−–—]/g, '-').replace(/\\to\b|→|->/g, ' to ').trim();
     if (!s) return { empty: true };
+    s = s.replace(/\ball\s*real(?:s\b|\s*numbers?\b)/ig, '\\mathbb{R}'); // "allrealnumbers": a math box drops typed spaces
     if (/\\le|\\ge|\\lt|\\gt|[<>≤≥]|\\lbrace|\\\{|\{|\\mathbb|ℝ|\breal\b|\\in\b|∈|\[|\(|\\infty|∞/.test(s)) return { tex: s, notation: true };
     var low = s.toLowerCase().replace(/^\s*(domain|range|d|r)\s*[:=]\s*/, '').replace(/^\s*(the\s+)?(domain|range)\s+(is\s+)?/, '');
     var letter = null, m = /^\s*([a-z])(?![a-z])\s*(=|:)?/.exec(low);
@@ -128,11 +129,11 @@
       var vs = (opt && opt.vars && opt.vars.length ? opt.vars : ['x', 'y']).slice(0, 2).map(function (v) { return { label: '<i>' + v + '</i>', tex: v, plain: v }; });
       return [[d(7), d(8), d(9), { label: 'to', tex: '\\text{ to }', plain: ' to ', title: 'from … to …' }, { label: '≤', tex: '\\le ', plain: ' <= ' }, { label: '<', tex: '<', plain: ' < ' }, { label: '⌫', fn: 'del', title: 'Delete' }],
         [d(4), d(5), d(6), { label: ',', tex: ',', plain: ', ' }, { label: '≥', tex: '\\ge ', plain: ' >= ' }, { label: '>', tex: '>', plain: ' > ' }, { label: 'clear', fn: 'clear' }],
-        [d(1), d(2), d(3), { label: 'or', tex: '\\text{ or }', plain: ' or ' }, { label: '{ }', tex: '\\left\\lbrace #0\\right\\rbrace', plain: '{', title: 'Braces' }, { label: '◀', fn: 'left', title: 'Move left' }, { label: '▶', fn: 'right', title: 'Move right (out of the braces)' }],
+        [d(1), d(2), d(3), { label: 'or', tex: '\\text{ or }', plain: ' or ' }, { label: '{ }', tex: '\\left\\lbrace #0\\right\\rbrace', plain: '{', title: 'Braces' }, { label: '<span class="kp-words">all real<br>numbers</span>', tex: '\\text{all real numbers}', plain: 'all real numbers', title: 'all real numbers', wide: true }, { label: '◀', fn: 'left', title: 'Move left' }, { label: '▶', fn: 'right', title: 'Move right (out of the braces)' }],
         [d(0), { label: '.', tex: '.', plain: '.' }, { label: '−', tex: '-', plain: '-' }].concat(vs, [{ label: '=', tex: '=', plain: ' = ' }, { label: '…', tex: '\\ldots ', plain: '...', title: 'and so on' }, { label: 'Check ↵', fn: 'enter', wide: true }])];
     };
-    if (HW.widgets.KEYHELP) HW.widgets.KEYHELP[KEYS] = ['An unbroken graph: from the smallest value <b>to</b> the largest, e.g. ' + HW.k('-3') + ' <b>to</b> ' + HW.k('2') + ' (or ' + HW.k('-3\\le x\\le 2') + '). Separate dots: a list, e.g. ' + HW.k('-3,\\ 0,\\ 4') + '.',
-      'Type e.g. <code>-3 to 2</code>, <code>-3 &lt;= x &lt;= 2</code> or a list <code>-3, 0, 4</code>.'];
+    if (HW.widgets.KEYHELP) HW.widgets.KEYHELP[KEYS] = ['An unbroken graph: from the smallest value <b>to</b> the largest, e.g. ' + HW.k('-3') + ' <b>to</b> ' + HW.k('2') + ' (or ' + HW.k('-3\\le x\\le 2') + '). Separate dots: a list, e.g. ' + HW.k('-3,\\ 0,\\ 4') + '. Every number: press <b>all real numbers</b>.',
+      'Type e.g. <code>-3 to 2</code>, <code>-3 &lt;= x &lt;= 2</code>, a list <code>-3, 0, 4</code> or <code>all real numbers</code>.'];
   }
   /* one part with two boxes (Domain, Range). o: { dv, rv, words, dW, rW, dC, rC, good, bad } */
   function drPart(prompt, Dt, Rt, o, sol, hints, text) {
@@ -552,7 +553,7 @@
           var pts = [[x0, f(x0)], [x1, f(x1)]].map(function (p) { if (Math.abs(p[1]) > 5.6) { var y = p[1] > 0 ? 5.6 : -5.6; return [(y - b) / m, y]; } return p; });
           return drPart(Gfix({ segs: [{ pts: pts, start: 'arrow', end: 'arrow' }] }), 'x\\in\\mathbb{R}', 'y\\in\\mathbb{R}', { dW: [{ is: rng('x', -6, 6), code: 'set-arrow', hint: 'The arrows mean the line keeps going past the edge of the grid, forever both ways: every ' + t('x') + '-value is used.' }], rW: [{ is: rng('y', -6, 6), code: 'set-arrow', hint: 'The arrows mean the line keeps going up and down forever: every ' + t('y') + '-value is reached.' }],
             good: [['\\text{all real numbers}', '\\text{all real numbers}']] },
-            'The line has arrows at both ends and is slanted, so it goes forever left, right, up and down. Domain: all real numbers. Range: all real numbers.', ['Arrows at both ends: does the line ever stop?', 'Type “all real numbers” or ' + t('x\\in\\mathbb{R}') + '.'], 'slanted line, all reals');
+            'The line has arrows at both ends and is slanted, so it goes forever left, right, up and down. Domain: all real numbers. Range: all real numbers.', ['Arrows at both ends: does the line ever stop?', 'Press the <b>all real numbers</b> key.'], 'slanted line, all reals');
         } },
         { id: 'e5b', sub: 'b', level: 'PRG', make: function (r) {
           var o = r.chance(0.25) ? [-4, 2, 3] : pickWhere(function () { var a = r.int(-5, 1); return [a, a + r.int(3, 7), r.pick(nz(-5, 5))]; }, function (z) { return z[1] <= 5; }), a = o[0], b = o[1], c = o[2];

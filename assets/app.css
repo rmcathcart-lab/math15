@@ -171,6 +171,7 @@ math-field { --contains-highlight-background-color: hsl(212, 40%, 95%); --contai
 .kpk.kpfn { background: #e9e4d8; font-size: 14px; }
 .kpk.kpwide { min-width: 97px; }
 .kpk sup { font-size: 10px; }
+.kpk .kp-words { display: block; font-size: 11.5px; line-height: 1.05; white-space: nowrap; }
 @media (pointer: fine) { .kp-small { opacity: .92; } }
 
 .chipbox { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 52px; padding: 7px 8px; border: 1.5px solid #cdc6b6; border-radius: 12px; background: #fff; cursor: text; max-width: 640px; }

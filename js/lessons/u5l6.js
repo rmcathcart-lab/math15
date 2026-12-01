@@ -47,6 +47,7 @@
     var s = String(resp == null ? '' : resp).replace(/\\text\{([^}]*)\}|\\mathrm\{([^}]*)\}|\\textrm\{([^}]*)\}/g, function (m, a, b, c) { return ' ' + (a || b || c) + ' '; })
       .replace(/\\(left|right)\b\.?/g, '').replace(/\\[,;:! ]|~|\\quad|\\qquad/g, ' ').replace(/[−–—]/g, '-').replace(/\\to\b|→|->/g, ' to ').trim();
     if (!s) return { empty: true };
+    s = s.replace(/\ball\s*real(?:s\b|\s*numbers?\b)/ig, '\\mathbb{R}'); // "allrealnumbers": a math box drops typed spaces
     if (/\\le|\\ge|\\lt|\\gt|[<>≤≥]|\\lbrace|\\\{|\{|\\mathbb|ℝ|\breal\b|\\in\b|∈|\[|\(|\\infty|∞/.test(s)) return { tex: s, notation: true };
     var low = s.toLowerCase().replace(/^\s*(domain|range|d|r)\s*[:=]\s*/, '').replace(/^\s*(the\s+)?(domain|range)\s+(is\s+)?/, '');
     var letter = null, m = /^\s*([a-z])(?![a-z])\s*(=|:)?/.exec(low);
@@ -126,11 +127,11 @@
       var vs = (opt && opt.vars && opt.vars.length ? opt.vars : ['x', 'y']).slice(0, 2).map(function (v) { return { label: '<i>' + v + '</i>', tex: v, plain: v }; });
       return [[d(7), d(8), d(9), { label: 'to', tex: '\\text{ to }', plain: ' to ', title: 'from … to …' }, { label: '≤', tex: '\\le ', plain: ' <= ' }, { label: '<', tex: '<', plain: ' < ' }, { label: '⌫', fn: 'del', title: 'Delete' }],
         [d(4), d(5), d(6), { label: ',', tex: ',', plain: ', ' }, { label: '≥', tex: '\\ge ', plain: ' >= ' }, { label: '>', tex: '>', plain: ' > ' }, { label: 'clear', fn: 'clear' }],
-        [d(1), d(2), d(3), { label: 'or', tex: '\\text{ or }', plain: ' or ' }, { label: '{ }', tex: '\\left\\lbrace #0\\right\\rbrace', plain: '{', title: 'Braces' }, { label: '◀', fn: 'left', title: 'Move left' }, { label: '▶', fn: 'right', title: 'Move right (out of the braces)' }],
+        [d(1), d(2), d(3), { label: 'or', tex: '\\text{ or }', plain: ' or ' }, { label: '{ }', tex: '\\left\\lbrace #0\\right\\rbrace', plain: '{', title: 'Braces' }, { label: '<span class="kp-words">all real<br>numbers</span>', tex: '\\text{all real numbers}', plain: 'all real numbers', title: 'all real numbers', wide: true }, { label: '◀', fn: 'left', title: 'Move left' }, { label: '▶', fn: 'right', title: 'Move right (out of the braces)' }],
         [d(0), { label: '.', tex: '.', plain: '.' }, { label: '−', tex: '-', plain: '-' }].concat(vs, [{ label: '=', tex: '=', plain: ' = ' }, { label: '…', tex: '\\ldots ', plain: '...', title: 'and so on' }, { label: 'Check ↵', fn: 'enter', wide: true }])];
     };
-    if (HW.widgets.KEYHELP) HW.widgets.KEYHELP[KEYS] = ['An unbroken graph: from the smallest value <b>to</b> the largest, e.g. ' + HW.k('-3') + ' <b>to</b> ' + HW.k('2') + ' (or ' + HW.k('-3\\le x\\le 2') + '). Separate dots: a list, e.g. ' + HW.k('-3,\\ 0,\\ 4') + '.',
-      'Type e.g. <code>-3 to 2</code>, <code>-3 &lt;= x &lt;= 2</code> or a list <code>-3, 0, 4</code>.'];
+    if (HW.widgets.KEYHELP) HW.widgets.KEYHELP[KEYS] = ['An unbroken graph: from the smallest value <b>to</b> the largest, e.g. ' + HW.k('-3') + ' <b>to</b> ' + HW.k('2') + ' (or ' + HW.k('-3\\le x\\le 2') + '). Separate dots: a list, e.g. ' + HW.k('-3,\\ 0,\\ 4') + '. Every number: press <b>all real numbers</b>.',
+      'Type e.g. <code>-3 to 2</code>, <code>-3 &lt;= x &lt;= 2</code>, a list <code>-3, 0, 4</code> or <code>all real numbers</code>.'];
   }
   /* one part with two boxes (Domain, Range). o: { dv, rv, words, dW, rW, dC, rC, good, bad } */
   function drPart(prompt, Dt, Rt, o, sol, hints, text) {
@@ -474,7 +475,7 @@
 
   /* =============================== Extra practice (u5_EP06) =============================== */
   function eqDR(eq, D, R, o, sol, hints, text) { return drPart(t(eq), D, R, Object.assign({ good: [] }, o || {}), sol, hints, text); }
-  var HALL = 'If every number can be substituted, the domain is all real numbers (type “all real numbers” or ' + t('x\\in\\mathbb{R}') + ').';
+  var HALL = 'If every number can be substituted, the domain is all real numbers (press the <b>all real numbers</b> key).';
   function EXTRA() {
     return [
       { num: '1', section: 'Extra Practice A — Challenge: Domain and Range From an Equation', shared: function (r) { return r.chance(0.25) ? { m: 2, b: 1, xs: [-4, -1, 0, 3.5, 10] } : { m: r.pick([2, 3, -2, 4, 5, -3]), b: r.pick([1, -3, 5, 2, -1, 4, 7]), xs: [r.int(-6, -2), -1, 0, r.pick([1.5, 2.5, 3.5]), r.pick([8, 10, 12])] }; },
