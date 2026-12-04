@@ -648,26 +648,9 @@
           return p;
         } }] },
       /* ---------------- Part D ---------------- */
-      { num: '12', section: 'Part D — Technology, functions and function notation', shared: function (r) { var a = pick(r, [6, 6, 4, 5, 3, 8]), xi = pick(r, [3, 3, 4, 5, 2]), b = a * xi; if (b <= 10) { xi += 2; b = a * xi; } var nm = pick(r, ['Priya', 'Priya', 'Owen', 'Lena', 'Kofi']); return { a: a, b: b, xi: xi, nm: nm }; },
-        stem: function (s) { return s.nm + ' graphs ' + t('y=' + s.a + 'x-' + s.b) + ' on a graphing calculator, using the standard window ' + t('x:[-10,\\ 10]') + ', ' + t('y:[-10,\\ 10]') + '.'; }, parts: [
-        { id: '12a', level: 'EMG', outcome: 'RF5', make: function (r, s) {
-          var fl = [{ label: t('x') + '-intercept:', name: 'x-intercept', mode: 'math', keys: 'pairs', placeholder: 'e.g. (5, 0)' }, { label: t('y') + '-intercept:', name: 'y-intercept', mode: 'math', keys: 'pairs', placeholder: 'e.g. (0, 5)' }];
-          var xc = pointChk(s.xi, 0), yc = pointChk(0, -s.b);
-          var xchk = function (resp) { var rr = xc(resp); if (rr.v === 'wrong' && pointChk(-s.xi, 0)(resp).v === 'correct') return wrong('sign', 'Check the sign: ' + t(s.a + 'x-' + s.b + '=0') + ' gives ' + t(s.a + 'x=' + s.b) + '.'); if (rr.v === 'wrong' && pointChk(0, -s.b)(resp).v === 'correct') return wrong('xint-yint', 'That is the ' + t('y') + '-intercept. For the ' + t('x') + '-intercept set ' + t('y=0') + '.'); return rr; };
-          var ychk = function (resp) { var rr = yc(resp); if (rr.v === 'wrong' && pointChk(0, s.b)(resp).v === 'correct') return wrong('sign', 'Check the sign: ' + t('y=' + s.a + '(0)-' + s.b + '=-' + s.b) + '.'); return rr; };
-          return BF('(a) Algebraically determine the ' + t('x') + '-intercept and the ' + t('y') + '-intercept.', fl, [xchk, ychk], [ptT([s.xi, 0]), ptT([0, -s.b])], t(ptT([s.xi, 0])) + ', ' + t(ptT([0, -s.b])),
-            t('x') + '-intercept (set ' + t('y=0') + '): ' + t('0=' + s.a + 'x-' + s.b + '\\Rightarrow ' + s.a + 'x=' + s.b + '\\Rightarrow x=' + s.xi) + ', i.e. ' + t(ptT([s.xi, 0])) + '.<br>' + t('y') + '-intercept (set ' + t('x=0') + '): ' + t('y=' + s.a + '(0)-' + s.b + '=-' + s.b) + ', i.e. ' + t(ptT([0, -s.b])) + '.',
-            ['Set ' + t('y=0') + ' for the ' + t('x') + '-intercept, and ' + t('x=0') + ' for the ' + t('y') + '-intercept.'], 'intercepts algebraically');
-        } },
-        { id: '12b', level: 'PRG', outcome: 'RF5', make: function (r, s) {
-          return mc(r, '(b) Does the standard window show both intercepts clearly?', [
-            { html: 'No: ' + t(ptT([s.xi, 0])) + ' fits, but ' + t('-' + s.b) + ' is below Ymin ' + t('=-10') + ', so the ' + t('y') + '-intercept is off the bottom of the screen. Widen the window, e.g. ' + t('y:[-' + (Math.ceil((s.b + 5) / 5) * 5) + ',\\ 10]') + '.', right: true },
-            { html: 'Yes: both intercepts are close to the origin.', why: 'Compare ' + t('-' + s.b) + ' with Ymin ' + t('=-10') + '.' },
-            { html: 'No: the ' + t('x') + '-intercept ' + t(s.xi) + ' is off the screen.', why: t(s.xi) + ' is between ' + t('-10') + ' and ' + t('10') + ', so it shows. Check the ' + t('y') + '-intercept.' },
-            { html: 'Yes: a calculator always shows the intercepts.', why: 'A window only shows ' + t('-10\\le y\\le 10') + ' here.' }],
-            t('x') + ': ' + t(s.xi) + ' is inside ' + t('[-10,\\ 10]') + '. ' + t('y') + ': ' + t('-' + s.b) + ' is below ' + t('-10') + ', so the ' + t('y') + '-intercept is not shown. A window such as ' + t('y:[-' + (Math.ceil((s.b + 5) / 5) * 5) + ',\\ 10]') + ' fixes it.', ['Compare each intercept with the window limits.'], 'standard window check');
-        } }] },
-      { num: '13', stem: '', parts: [
+      /* Q12 (graph y = ax − b on a graphing calculator: intercepts, does the standard window show them) removed 2026-12-04:
+       * Lesson 7 content, which Ryan's classes skipped. The booklet still has it; numbers kept so Q13 onward match the booklet. */
+      { num: '13', section: 'Part D — Functions and function notation', stem: '', parts: [
         { id: '13', level: 'EMG', outcome: 'RF2', make: function (r) {
           var dev = pick(r, ['a graphing calculator', 'a graphing calculator', 'a computer graphing app', 'a tablet graphing app']), m0 = pick(r, [2, 3, -1, -2, 4, -3, 1]), b0 = r.int(-6, 6), sl = m0 > 0 ? 'rising' : 'falling', nm = 'line ' + t('y=' + lin([[m0, 'x'], [b0, '']])) + ' ';
           var p = BF('The ' + nm + 'is graphed on ' + dev + ' screen, ' + sl + ' from left to right, and runs off every edge of the window without turning around anywhere. State the domain and range of this relation.', [{ label: 'Domain', name: 'Domain', mode: 'math', keys: 'set', vars: ['x', 'y'], placeholder: 'e.g. -2 <= x <= 5' }, { label: 'Range', name: 'Range', mode: 'math', keys: 'set', vars: ['x', 'y'], placeholder: 'e.g. y >= 1' }],
@@ -1000,23 +983,7 @@
       { id: 'e16c', sub: 'b', level: 'EMG', outcome: 'RF8', make: function (r, s) { return B.number('(b) Solve ' + t('A(m)=B(m)') + '. (At that number of minutes both plans cost the same.)', s.ms, numDiag(s.ms, [{ v: s.A0 / (s.a + s.b), code: 'conv-move-sign', hint: 'Subtract ' + t(s.a + 'm') + ' from both sides.' }]), t(s.A0 + '+' + s.a + 'm=' + s.b + 'm\\Rightarrow ' + s.A0 + '=' + cl(s.b - s.a) + 'm\\Rightarrow m=' + s.ms) + ' minutes: both plans cost ' + t('\\$' + money(s.B(s.ms))) + ' — the break-even point.', ['Set the two rules equal.'], 'EP plans equal', { before: t('m='), after: 'min' }); } },
       { id: 'e16d', sub: 'c', level: 'EMG', outcome: 'RF8', make: function (r, s) { return cheaperMC(r, '(c) Which plan is cheaper for ' + t(s.m2) + ' minutes? Justify using function notation.', 'A', 'B', s.m2, s.A, s.B, s.a, s.A0, t('A(' + s.m2 + ')=\\$' + money(s.A(s.m2))) + ' < ' + t('B(' + s.m2 + ')=\\$' + money(s.B(s.m2))) + ': plan A.', ['Evaluate both at ' + t(s.m2) + '.'], 'EP cheaper m2'); } },
       { id: 'e16e', sub: 'd', level: 'EMG', outcome: 'RF2', make: function (r, s) { var p = B.set('(d) State the domain of each function in this context.', '\\{m\\mid m\\ge 0,\\ m\\in\\mathbb{R}\\}', { v: 'm', tag: false, wrong: [{ is: '\\{m\\mid m\\in\\mathbb{R}\\}', code: 'dr-context', hint: 'You can’t talk for a negative number of minutes.' }] }, t('m\\ge 0') + ' for both: you can’t talk for a negative number of minutes.', ['Can minutes be negative?'], 'EP plans domain'); return ineqKey(p, 'm\\ge 0', ['\\{m\\mid m\\ge 0,\\ m\\in\\mathbb{R}\\}', '[0,\\infty)']); } },
-      { id: 'e16f', sub: 'e', level: 'ADV', outcome: 'RF5', make: function (r, s) {
-        var X = s.ms, Y = s.B(s.ms);
-        var fl = [box('Xmin:', ''), box('Xmax:', ''), box('Ymin:', ''), box('Ymax:', '')];
-        var chk = function (resp) {
-          resp = resp || []; var v = resp.map(function (z) { return numVal(z); }); if (v.some(function (z) { return z == null; })) return form('incomplete', 'Fill in all four window values.');
-          if (!(v[0] < v[1]) || !(v[2] < v[3])) return form('unreadable', 'Each minimum must be less than its maximum.');
-          if (X < v[0] || X > v[1]) return wrong('u5l12-window', 'The plans cross at ' + t('m=' + X) + ': your ' + t('x') + '-range ' + t('[' + v[0] + ',\\ ' + v[1] + ']') + ' doesn’t include it.');
-          if (Y < v[2] || Y > v[3]) return wrong('u5l12-window', 'At the crossing both cost ' + t('\\$' + money(Y)) + ': your ' + t('y') + '-range ' + t('[' + v[2] + ',\\ ' + v[3] + ']') + ' doesn’t include it.');
-          if (v[1] - v[0] > 20 * X || v[3] - v[2] > 20 * Math.max(Y, s.A0)) return wrong('u5l12-window', 'That window is so wide the crossing would be squeezed into a tiny corner. Choose ranges a little bigger than the crossing point.');
-          if (s.A0 > v[3] || s.A0 < v[2]) return form('u5l12-window', 'It works, but plan A starts at ' + t('\\$' + s.A0) + ' — include ' + t(s.A0) + ' in your ' + t('y') + '-range so both lines show from the start.');
-          return ok();
-        };
-        var k = [0, Math.ceil(X * 2 / 100) * 100, 0, Math.ceil(Y * 2 / 10) * 10];
-        var p = { prompt: '(e) You want to graph both plans on a calculator and see the point where they cross. State a window that would show it clearly. (The standard window ' + t('x:[-10,\\ 10]') + ', ' + t('y:[-10,\\ 10]') + ' would not.)', input: { type: 'fields', fields: fl }, check: chk, key: k.map(String), answer: 'e.g. ' + t('x:[' + k[0] + ',\\ ' + k[1] + ']') + ', ' + t('y:[' + k[2] + ',\\ ' + k[3] + ']'),
-          solution: 'The plans cross at ' + t('(' + X + ',\\ ' + money(Y) + ')') + ', far outside the standard window (plan A already costs ' + t('\\$' + s.A0) + ' at ' + t('m=0') + '). Something like ' + t('x:[' + k[0] + ',\\ ' + k[1] + ']') + ', ' + t('y:[' + k[2] + ',\\ ' + k[3] + ']') + ' shows it clearly.', hints: ['Find the crossing point first (part (b)).', 'Pick ranges a bit larger than the crossing point, starting at 0.'], text: 'EP calculator window' };
-        p.good = [['0', String(2 * X), '0', String(Math.ceil(2 * Y))]]; p.bad = [['-10', '10', '-10', '10'], ['0', String(X - 10), '0', String(2 * Y)]]; return p;
-      } },
+      // (e) "state a calculator window that shows the crossing" removed 2026-12-04 (Lesson 7 content, skipped).
       { id: 'e16g', sub: 'f', level: 'PRG', outcome: 'RF1', make: function (r, s) { return mc(r, '(f) Without calculating, why must plan B be cheaper for few minutes and plan A for many minutes?', [{ html: 'B starts at ' + t('\\$0') + ' and A at ' + t('\\$' + s.A0) + ', so B wins at first; but B charges more per minute (' + t(s.b) + ' vs ' + t(s.a) + '), so its cost climbs faster and eventually overtakes A’s head start.', right: true }, { html: 'Because A has a fee, so A is always more expensive.', why: 'B’s higher rate catches up eventually.' }, { html: 'Because B is a function and A is not.', why: 'Both are functions.' }, { html: 'Because long calls are free on plan A.', why: 'A still charges ' + t(s.a) + ' per minute.' }], 'Start values decide small ' + t('m') + '; rates decide large ' + t('m') + '.', ['Compare the starting values and the rates.'], 'EP why switch'); } }] },
     /* ---------------- Extra 17: parking lot ---------------- */
     { num: '17', shared: function (r) { for (var g = 0; g < 400; g++) { var t1 = pick(r, [2, 2, 1, 3]), N = pick(r, [160, 160, 120, 200, 240]), hold = pick(r, [3, 3, 2, 4]), t3 = pick(r, [4, 4, 3, 5, 6]), st = pick(r, [7, 7, 6, 8]); if ((N / t1) % 1 || (N / t3) % 1 || t1 + hold + t3 > 11 || N / t1 <= N / t3) continue; return { t1: t1, N: N, hold: hold, t3: t3, st: st, T: t1 + hold + t3, V: [[0, 0], [t1, N], [t1 + hold, N], [t1 + hold + t3, 0]] }; } },
