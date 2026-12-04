@@ -149,6 +149,7 @@
       });
     }
     walk(def.questions, false); walk(def.extra, true);
+    if (HW.RENUM && HW.RENUM[def.id] && !def.test) def.num = HW.RENUM[def.id]; // next semester's Unit 5 numbering (js/catalog.js)
     def.items = items; def.byId = {}; items.forEach(function (it) { def.byId[it.id] = it; });
     def.required = items.filter(function (it) { return !it.extra; });
     def.extras = items.filter(function (it) { return it.extra; });
@@ -232,7 +233,7 @@
   HW.defineExit = function (def) {
     var m = /^u(\d+)l(\d+)$/.exec(def.lesson || ''); if (!m) throw new Error('defineExit: lesson must look like u2l3');
     def.id = def.lesson + 'x'; def.unit = Number(m[1]); def.num = 'Exit'; def.forLesson = def.lesson; def.lessonNum = Number(m[2]);
-    def.test = true; def.exit = true; def.title = def.title || 'Exit Slip ' + m[1] + '.' + m[2];
+    def.test = true; def.exit = true; def.title = def.title || 'Exit Slip ' + m[1] + '.' + ((HW.RENUM && HW.RENUM[def.lesson]) || m[2]);
     def.calc = true; // Math 15: calculators allowed (see defineTest)
     return HW.defineLesson(boxOrder(def));
   };

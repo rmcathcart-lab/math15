@@ -528,7 +528,7 @@ function fig(host, win, o = {}) {
 const SH = (p) => 'u5l5-sh u5l5-sh-' + p;   // answer shadows: shown with part p's answer
 function mountFigures() {
   const F = {};
-  document.querySelectorAll('[data-fig]').forEach((el) => (F[el.dataset.fig] = el));
+  document.querySelectorAll('[data-fig]:not([data-fig-of="u5l6"])').forEach((el) => (F[el.dataset.fig] = el)); // the merged 5.5 page (u5l56) holds both lessons' figures
   if (F.s1) { const G = fig(F.s1, [-5, 4, -2, 5], { u: 31 }); G.segment(S1[0], S1[1], { closedA: true, closedB: true, color: 'ink', width: 3 }); G.shadeX(-4, 3); }
   if (F.s2) { const G = fig(F.s2, [-4, 4, -2, 5], { u: 31 }); G.polyline(smooth(S2K), { ends: ['closed', 'closed'], color: 'ink', width: 3 }); G.shadeY(-1, 4); }
   if (F.e1) {

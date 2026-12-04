@@ -101,6 +101,39 @@
       { id: 'u8l7', num: '7', title: 'Solving Word Problems with Systems of Equations' },
       { id: 'u8l8', num: '8', title: 'Unit Review: Systems of Linear Equations' }] }
   ];
+  /* ---- Next semester's Unit 5 (Ryan, 2026-12-04) ----
+   * From Jan 20, 2027, Unit 5 has 10 lessons: 5.5 and 5.6 merged into one lesson (id u5l56, "5.5 Domain and Range"),
+   * Lesson 5.7 (technology / graphing-calculator windows) dropped, and 5.8–5.12 shown as 5.6–5.10. Lesson ids do not
+   * change (u5l8 is still u5l8; only the number shown changes), so saved work, calendars and the ledger stay linked.
+   * Semester-1 work in u5l5 / u5l6 / u5l7 stays saved; those lessons just aren't listed any more.
+   * Preview before the date: open any page with ?u5next=1 (remembered on that device); ?u5next=0 turns the preview off.
+   * HW.U5NEXT is true when the new Unit 5 is showing; HW.RENUM[id] is the number shown for a renumbered lesson
+   * (HW.defineLesson / defineExit / the teaching pages use it). */
+  var U5_FROM = '2027-01-20';
+  function u5next() {
+    var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    if (today >= U5_FROM) return true;
+    try {
+      var m = /[?&]u5next=([01])/.exec(root.location ? root.location.search : '');
+      if (m) { if (m[1] === '1') root.localStorage.setItem('hw:u5next', '1'); else root.localStorage.removeItem('hw:u5next'); }
+      return root.localStorage.getItem('hw:u5next') === '1';
+    } catch (e) { return false; }
+  }
+  root.HW.U5NEXT = u5next();
+  root.HW.U5NEXT_FROM = U5_FROM;
+  root.HW.RENUM = { u5l56: '5' }; // the merged lesson is always "5.5"
+  if (root.HW.U5NEXT) {
+    var U5 = root.HW.CATALOG.filter(function (u) { return u.unit === 5; })[0], gone = { u5l5: 1, u5l6: 1, u5l7: 1 }, out = [];
+    U5.lessons.forEach(function (c) {
+      if (c.id === 'u5l5') out.push({ id: 'u5l56', num: '5', title: 'Domain and Range of a Relation' });
+      if (gone[c.id]) return;
+      var n = Number(c.num); if (n >= 8) { c.num = String(n - 2); root.HW.RENUM[c.id] = c.num; }
+      out.push(c);
+    });
+    U5.lessons = out;
+    var T = root.HW.TEACHING.lessons, i5 = T.indexOf('u5l5');
+    root.HW.TEACHING.lessons = T.slice(0, i5).concat(['u5l56'], T.slice(i5).filter(function (k) { return !gone[k]; }));
+  }
   /* a colour for each unit (class calendar, unit headings): neighbouring units contrast, so a unit change is easy to see.
      HW.unitStyle(u) gives CSS variables: --uc (the colour), --ucl (pale tint), --ucs (soft border), --ucd (dark text),
      --uct (solid fill for white text, e.g. a unit test day). */

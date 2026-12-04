@@ -412,7 +412,7 @@ function mountWarm() {
 /* ======================= static figures ======================= */
 function mountFigures() {
   const F = {};
-  document.querySelectorAll('[data-fig]').forEach((el) => (F[el.dataset.fig] = el));
+  document.querySelectorAll('[data-fig]:not([data-fig-of="u5l5"])').forEach((el) => (F[el.dataset.fig] = el)); // the merged 5.5 page (u5l56) holds both lessons' figures
   const tableFig = (el, rows, o = {}) => new ValueTable(el, Object.assign({ rows, layout: 'h', cellW: 62, cellH: 50, tap: false }, o));
   if (F.e2a) tableFig(F.e2a, E2A);
   if (F.e2b) tableFig(F.e2b, E2B);

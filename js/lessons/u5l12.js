@@ -528,6 +528,15 @@
   function meaning(r, prompt, right, wrongs, sol, hints, text) { return meaningMC(r, prompt, right, wrongs, sol, hints, text); }
 
   /* the part header already shows the booklet letter (sub, or a/b/c by position): drop the letter the prompt repeats */
+  /* Next semester (js/catalog.js HW.U5NEXT, from Jan 20, 2027): the booklet's review drops Question 12 (technology) and
+     Extra Practice 16(e) (a calculator window), so Questions 13–26 are numbered 12–25 and 16(f) is 16(e). Part ids don't
+     change, so saved work stays linked. (This semester the gaps match the printed booklet.) */
+  function next12(def) {
+    if (!HW.U5NEXT) return def;
+    def.questions.forEach(function (q) { if (Number(q.num) > 12) q.num = String(Number(q.num) - 1); });
+    (def.extra || []).forEach(function (q) { if (String(q.num) === '16') q.parts.forEach(function (p) { if (p.sub === 'f') p.sub = 'e'; }); });
+    return def;
+  }
   function subLabels(def) {
     (def.questions || []).concat(def.extra || []).forEach(function (q) { if (q.parts.length < 2) return; q.parts.forEach(function (p) {
       var mk = p.make;
@@ -536,7 +545,7 @@
     return def;
   }
 
-  HW.defineLesson(subLabels({
+  HW.defineLesson(next12(subLabels({
     id: 'u5l12', unit: 5, num: '12', title: 'Unit Review: Relations and Functions', outcome: '',
     blurb: 'Review of the whole unit: the Cartesian plane, patterns and representations, intercepts, domain and range, functions and function notation, models and real-world graphs.',
     questions: [
@@ -788,7 +797,7 @@
         { id: '26e', level: 'PRG', outcome: 'RF5', make: function (r, s) { return mc(r, 'The ' + t('y') + '-intercept of the graph equals ' + t('C(0)') + '. Why does this make sense in the situation?', [{ html: 'The ' + t('y') + '-intercept is the cost when ' + t('h=0') + ': a driver owes the ' + t('\\$' + s.F) + ' base fee the moment they enter, before any time is charged.', right: true }, { html: 'Because the graph starts at the origin.', why: 'It starts at ' + t('(0,\\ ' + s.F + ')') + ', not at the origin.' }, { html: 'Because the ' + t('y') + '-intercept is the hourly rate.', why: 'The hourly rate is the steepness, not the intercept.' }, { html: 'Because the lot is free for the first hour.', why: 'At ' + t('h=0') + ' the cost is already ' + t('\\$' + s.F) + '.' }], 'The ' + t('y') + '-intercept is the value of ' + t('C') + ' when ' + t('h=0') + ' — exactly ' + t('C(0)=\\$' + s.F) + ', the base fee. The graph starts ' + t('\\$' + s.F) + ' up the vertical axis, and the ' + t('\\$' + s.rr) + ' per hour adds on from there.', ['What is the input at the ' + t('y') + '-intercept?'], 'y-int equals C(0)'); } }] }
     ],
     extra: EXTRA12()
-  }));
+  })));
 
   function EXTRA12() { return [
     /* ---------------- Extra 1: piecewise graph ---------------- */

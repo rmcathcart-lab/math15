@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domain and Range · Math 15 5.5</title>
+<meta name="description" content="Math 15 Unit 5 Lesson 5: the domain and range of a relation from a graph, from ordered pairs and from a table; discrete dots versus continuous lines, set notation, inequalities for graphs that go on forever, and real situations. Write on it with an Apple Pencil.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="15 Lessons">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1e3a6e">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="icon" href="../../assets/icon-192.png">
+<link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/calc.css">
+<link rel="stylesheet" href="../../css/lessons/u5l5.css">
+<link rel="stylesheet" href="../../css/lessons/u5l6.css">
+<link rel="stylesheet" href="../../css/views.css">
+<script src="../../../js/ns.js"></script>
+<script src="../../../assets/katex/katex.min.js"></script>
+<script src="../../../js/calc.js"></script>
+<script src="../../js/vendor/qrcode.js"></script>
+</head>
+<body>
+<main class="lesson screen">
+
+<!-- ================= warm-up: one clear question, first thing on the screen ================= -->
+<section class="card warm wf" data-ink="warmq" data-section="Warm-up: The Shadow">
+  <div class="wf-head"><span class="badge warm-b">Warm-up</span><h2>The Shadow</h2></div>
+  <div class="vw-seq has-art"><div class="vw-txt"><p class="vw-ctx">A ladder leans against a wall. The sun is <b>straight overhead</b>.</p><p class="vw-ctx">Each square on the grid is 1 m.</p><p class="vw-ask">How long is the ladder’s shadow on the ground?</p></div><div class="vw-art"><svg viewBox="10 -20 390 285" role="img" aria-label="A ladder leaning against a wall on a grid, with the sun straight overhead"><g stroke="#d9d3c4" stroke-width="1.5"><line x1="30" y1="250" x2="30" y2="50"/><line x1="70" y1="250" x2="70" y2="50"/><line x1="110" y1="250" x2="110" y2="50"/><line x1="150" y1="250" x2="150" y2="50"/><line x1="190" y1="250" x2="190" y2="50"/><line x1="230" y1="250" x2="230" y2="50"/><line x1="270" y1="250" x2="270" y2="50"/><line x1="310" y1="250" x2="310" y2="50"/><line x1="350" y1="250" x2="350" y2="50"/><line x1="390" y1="250" x2="390" y2="50"/><line x1="30" y1="250" x2="390" y2="250"/><line x1="30" y1="210" x2="390" y2="210"/><line x1="30" y1="170" x2="390" y2="170"/><line x1="30" y1="130" x2="390" y2="130"/><line x1="30" y1="90" x2="390" y2="90"/><line x1="30" y1="50" x2="390" y2="50"/></g><rect x="270" y="90" width="20.0" height="160" fill="#e6dcc3" stroke="#4a4436" stroke-width="3"/><line x1="270" y1="90" x2="290.0" y2="100" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="110" x2="290.0" y2="120" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="130" x2="290.0" y2="140" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="150" x2="290.0" y2="160" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="170" x2="290.0" y2="180" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="190" x2="290.0" y2="200" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="210" x2="290.0" y2="220" stroke="#c9b893" stroke-width="2"/><line x1="270" y1="230" x2="290.0" y2="240" stroke="#c9b893" stroke-width="2"/><line x1="22" y1="250" x2="398" y2="250" stroke="#4a4436" stroke-width="5" stroke-linecap="round"/><g stroke="#a8732f" stroke-width="5" stroke-linecap="round"><line x1="107.0" y1="246.0" x2="267.0" y2="126.0"/><line x1="113.0" y1="254.0" x2="273.0" y2="134.0"/><line x1="126.2" y1="231.6" x2="132.2" y2="239.6" stroke-width="3"/><line x1="148.6" y1="214.8" x2="154.6" y2="222.8" stroke-width="3"/><line x1="171.0" y1="198.0" x2="177.0" y2="206.0" stroke-width="3"/><line x1="193.4" y1="181.2" x2="199.4" y2="189.2" stroke-width="3"/><line x1="215.8" y1="164.4" x2="221.8" y2="172.4" stroke-width="3"/><line x1="238.2" y1="147.6" x2="244.2" y2="155.6" stroke-width="3"/><line x1="260.6" y1="130.8" x2="266.6" y2="138.8" stroke-width="3"/></g><g stroke="#e0a11b" stroke-width="3.5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 190 16;30 190 16" dur="3s" repeatCount="indefinite"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(0 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(30 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(60 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(90 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(120 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(150 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(180 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(210 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(240 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(270 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(300 190 16)"/><line x1="190" y1="-4" x2="190" y2="-11" transform="rotate(330 190 16)"/></g><circle cx="190" cy="16" r="14" fill="#e0a11b"/></svg></div></div>
+  <div class="bk-wq vw-rev"><div class="q-line"><div class="q-num">?</div><div>Is the shadow as long as the ladder?</div><button class="pill small" type="button" data-bk-toggle>Reveal</button></div>
+    <div class="bk-ans"><b>4 m.</b> With the sun straight overhead, the shadow lies right under the ladder: from its foot to the wall, 4 squares. The ladder itself is 5 m long, but the shadow only shows how far it reaches left to right.</div></div>
+</section>
+
+<!-- ================= title ================= -->
+<section class="card hero" data-ink="hero" data-section="Start">
+  <div class="kicker">Math 15 · Unit 5 Relations and Functions · Lesson 5</div>
+  <h1>Domain and Range of a Relation</h1>
+  <p class="lede">Shine a light on a graph and it casts two shadows: one on the <b>floor</b> (the <span class="tex">x</span>-axis) and one on the <b>wall</b> (the <span class="tex">y</span>-axis). The <b>domain</b> is how far the graph reaches from left to right; the <b>range</b> is how far it reaches from bottom to top. Then we read the same two things from <b>ordered pairs</b> and <b>tables</b>, and write them in <b>set notation</b>.</p>
+  <div class="goals">
+    <div class="goals-h">I can…</div>
+    <ul>
+      <li>read the <b>domain</b> (every <span class="tex">x</span>-value, leftmost to rightmost) and the <b>range</b> (every <span class="tex">y</span>-value, lowest to highest) of a graph, scanning the <b>whole</b> graph</li>
+      <li>tell a <b>discrete</b> graph (separate dots: a list) from a <b>continuous</b> graph (unbroken: “from … to …”)</li>
+      <li>list the domain and range of <b>ordered pairs</b> and <b>tables of values</b>, writing each value once</li>
+      <li>write a domain or range in <b>set notation</b>, like <span class="tex">R=\{1,\ 5,\ 8\}</span>, or as an <b>inequality</b>, like <span class="tex">y\ge 0</span>, when the values go on forever</li>
+      <li>keep only the values that make sense in a <b>real situation</b></li>
+    </ul>
+  </div>
+  <div class="outcome"><b>RF2</b> Demonstrate an understanding of relations and functions.</div>
+</section>
+
+<!-- ================= from 5.5: s1 ================= -->
+<section class="card" data-ink="s1" data-section="1. Domain: Left to Right">
+  <div class="sec-h"><span class="badge">1</span><h2>Domain: How Far the Graph Reaches Left to Right</h2></div>
+  <div class="u5l5-figtext">
+    <div class="u5l5-sfig" data-fig-of="u5l5" data-fig="s1"></div>
+    <div>
+      <div class="def">The <b>domain</b> of a relation is the set of all possible <span class="tex">x</span>-values: the <b>inputs</b> the relation uses.</div>
+      <p>To read it from a graph, find the graph’s <b>leftmost</b> point and its <b>rightmost</b> point. The domain is every <span class="tex">x</span>-value from one to the other. The graph at left starts at <span class="tex">x=-4</span> and ends at <span class="tex">x=3</span>, and every <span class="tex">x</span>-value in between is used somewhere on the line. So its domain is: <i><span class="tex">x</span> can be any value from <span class="tex">-4</span> to <span class="tex">3</span>.</i></p>
+    </div>
+  </div>
+  <div class="explainer" data-explainer="floor"></div>
+</section>
+
+<!-- ================= from 5.5: ex1 ================= -->
+<section class="card example" data-ink="ex1" data-section="Example 1">
+  <div class="ex-head"><span class="ex-tag">Example 1</span><h3>The domain of a line segment</h3></div>
+  <p class="q">The graph below shows a line segment.</p>
+  <div class="u5l5-exg">
+    <div class="u5l5-fig" data-fig-of="u5l5" data-fig="e1"></div>
+    <div class="parts c1">
+      <div class="part" data-p="a"><div class="pl">(a) State the domain of the graph.</div><div class="work" style="--h:120px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">The segment starts at <span class="tex">x=-2</span> (leftmost point) and ends at <span class="tex">x=4</span> (rightmost point), unbroken in between.<br><b>Domain: <span class="tex">x</span> can be any value from <span class="tex">-2</span> to <span class="tex">4</span>.</b></div></div></div>
+      <div class="part" data-p="b"><div class="pl">(b) Could <span class="tex">x=5</span> be part of this relation? Explain.</div><div class="work" style="--h:120px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><b>No.</b> The graph stops at the endpoint <span class="tex">(4,1)</span>, so no point on it has <span class="tex">x=5</span>. The value <span class="tex">5</span> is outside the domain.</div></div></div>
+    </div>
+  </div>
+  <div class="space" id="ex1-space"></div>
+  <button class="more" data-more="ex1-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.5: s2 ================= -->
+<section class="card" data-ink="s2" data-section="2. Range: Bottom to Top">
+  <div class="sec-h"><span class="badge">2</span><h2>Range: How Far the Graph Reaches Bottom to Top</h2></div>
+  <div class="u5l5-figtext">
+    <div class="u5l5-sfig" data-fig-of="u5l5" data-fig="s2"></div>
+    <div>
+      <div class="def">The <b>range</b> of a relation is the set of all possible <span class="tex">y</span>-values: the <b>outputs</b> the relation produces.</div>
+      <p>To read it from a graph, find the graph’s <b>lowest</b> point and its <b>highest</b> point. The range is every <span class="tex">y</span>-value from one to the other. The lowest point at left is <span class="tex">y=-1</span> and the highest is the peak at <span class="tex">y=4</span>. So the range is: <i><span class="tex">y</span> can be any value from <span class="tex">-1</span> to <span class="tex">4</span>.</i></p>
+    </div>
+  </div>
+  <div class="explainer" data-explainer="wall"></div>
+</section>
+
+<!-- ================= from 5.5: ex2 ================= -->
+<section class="card example" data-ink="ex2" data-section="Example 2">
+  <div class="ex-head"><span class="ex-tag">Example 2</span><h3>The range of a curve</h3></div>
+  <p class="q">The graph below shows a curve.</p>
+  <div class="u5l5-exg">
+    <div class="u5l5-fig" data-fig-of="u5l5" data-fig="e2"></div>
+    <div class="parts c1">
+      <div class="part" data-p="a"><div class="pl">(a) State the range of the graph.</div><div class="work" style="--h:130px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Scan the curve from bottom to top: the lowest point is <span class="tex">(0,-3)</span> and the highest point is the right endpoint <span class="tex">(3,4)</span>.<br><b>Range: <span class="tex">y</span> can be any value from <span class="tex">-3</span> to <span class="tex">4</span>.</b></div></div></div>
+      <div class="part" data-p="b"><div class="pl">(b) Could <span class="tex">y=5</span> be part of this relation? Explain.</div><div class="work" style="--h:130px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><b>No.</b> The highest the curve ever reaches is <span class="tex">y=4</span>, so no point on the graph has a <span class="tex">y</span>-value of <span class="tex">5</span>.</div></div></div>
+    </div>
+  </div>
+  <div class="space" id="ex2-space"></div>
+  <button class="more" data-more="ex2-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.5: s3 ================= -->
+<section class="card" data-ink="s3" data-section="3. Discrete vs. Continuous">
+  <div class="sec-h"><span class="badge">3</span><h2>Discrete Graphs vs. Continuous Graphs</h2></div>
+  <div class="u5l5-2q">
+    <div class="u5l5-qd"><span class="u5l5-qtag">Discrete</span> A set of <b>separate dots</b> that are not joined. Only the plotted points belong to the relation, so write the domain and range as a <b>list</b> of the exact values used: “<span class="tex">x</span> can be <span class="tex">-3</span>, <span class="tex">0</span> or <span class="tex">4</span>.”</div>
+    <div class="u5l5-qr"><span class="u5l5-qtag">Continuous</span> An <b>unbroken</b> line or curve with no gaps. Every point along it counts, so describe the domain and range as everything <b>from</b> the lowest value <b>to</b> the highest value.</div>
+  </div>
+  <div data-extra><div class="explainer" data-explainer="discrete"></div></div>
+</section>
+
+<!-- ================= from 5.5: s3b ================= -->
+<section class="card" data-ink="s3b" data-section="3. Try it: the Shadow Maker">
+  <h3 class="sub">Try it: the Shadow Maker</h3>
+  <p>Tap the grid to plot a point, drag a point to move it, tap it again to remove it. Then switch between <b>separate dots</b> and <b>joined</b> and watch the domain and range change.</p>
+  <div class="u5l5-mkrow">
+    <div id="u5l5-maker"></div>
+    <div class="u5l5-mkside">
+      <div class="u5l5-mkbtns">
+        <button type="button" class="pill small" data-u5l5-mk="dots">Separate dots</button>
+        <button type="button" class="pill small" data-u5l5-mk="join">Join the dots</button>
+        <button type="button" class="pill small" data-u5l5-mk="reset">Start over</button>
+        <button type="button" class="pill small" data-u5l5-mk="clear">Clear</button>
+      </div>
+      <div class="u5l5-panel u5l5-mkout" id="u5l5-mkout"></div>
+      <div class="u5l5-chal">
+        <div class="u5l5-ph">Challenges</div>
+        <ol>
+          <li>Make a <b>discrete</b> graph with domain <span class="tex">-3,\ 0,\ 2</span> and range <span class="tex">1,\ 4</span>.</li>
+          <li>Make a <b>continuous</b> graph with domain from <span class="tex">-4</span> to <span class="tex">4</span> and range from <span class="tex">0</span> to <span class="tex">5</span>.</li>
+          <li>Find two graphs that look <b>nothing alike</b> but have the same domain and range.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= from 5.5: ex3 ================= -->
+<section class="card example" data-ink="ex3" data-section="Example 3">
+  <div class="ex-head"><span class="ex-tag">Example 3</span><h3>Discrete or continuous?</h3></div>
+  <p class="q">For each graph, state whether it is discrete or continuous, then state its domain and range.</p>
+  <div class="parts c2">
+    <div class="part" data-p="a"><div class="pl">(a)<div class="u5l5-fig" data-fig-of="u5l5" data-fig="e3a"></div></div><div class="work" style="--h:150px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Type: <b>discrete</b>. Separate dots, so list each value.<br><b>D: <span class="tex">-4,\ -2,\ 0,\ 1,\ 3</span></b><br><b>R: <span class="tex">-1,\ 0,\ 1,\ 3,\ 4</span></b></div></div></div>
+    <div class="part" data-p="b"><div class="pl">(b)<div class="u5l5-fig" data-fig-of="u5l5" data-fig="e3b"></div></div><div class="work" style="--h:150px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Type: <b>continuous</b>. An unbroken segment, so give the endpoints.<br><b>D: <span class="tex">x</span> from <span class="tex">-3</span> to <span class="tex">4</span></b><br><b>R: <span class="tex">y</span> from <span class="tex">-2</span> to <span class="tex">3</span></b></div></div></div>
+  </div>
+  <div class="tip u5l5-rem"><div class="tip-ic">i</div><div><b>Reminder.</b> A discrete answer is a <b>list</b> of the dots’ values. A continuous answer runs “from <span class="u5l5-blank sm"></span> to <span class="u5l5-blank sm"></span>.” Count squares carefully before writing each endpoint.</div></div>
+  <div class="parts c1">
+    <div data-extra class="part think"><div class="pl"><span class="think-tag">Think</span> If you <b>joined</b> the dots in (a) from left to right, what would the domain and range become?</div><div class="work" style="--h:90px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">The graph would be <b>continuous</b>, so the lists turn into “from … to …”: <span class="tex">x</span> from <span class="tex">-4</span> to <span class="tex">3</span>, and <span class="tex">y</span> from <span class="tex">-1</span> to <span class="tex">4</span>. Now every value in between counts, like <span class="tex">x=2.5</span>.</div></div></div>
+  </div>
+  <div class="space" id="ex3-space"></div>
+  <button class="more" data-more="ex3-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.5: s4 ================= -->
+<section class="card" data-ink="s4" data-section="4. Curves That Bend">
+  <div class="sec-h"><span class="badge">4</span><h2>Curves That Bend More Than Once</h2></div>
+  <p>On a curve that bends more than once, the highest or lowest point is <b>not always</b> at one of the two endpoints. Always scan the <b>whole</b> graph, not just its ends, before you state the domain and range.</p>
+  <div data-extra><div class="explainer" data-explainer="scan"></div></div>
+  <div class="tip watch"><div class="tip-ic">!</div><div><b>The ends can fool you.</b> The domain always comes from the leftmost and rightmost points. But for the range, look for the <b>peaks</b> and <b>dips</b> too: the highest or lowest point may be in the middle.</div></div>
+</section>
+
+<!-- ================= from 5.5: ex4 ================= -->
+<section class="card example" data-ink="ex4" data-section="Example 4">
+  <div class="ex-head"><span class="ex-tag">Example 4</span><h3>Scan the whole curve</h3></div>
+  <p class="q">The graph below shows a continuous curve.</p>
+  <div class="u5l5-exg">
+    <div class="u5l5-fig" data-fig-of="u5l5" data-fig="e4"></div>
+    <div class="parts c1">
+      <div class="part" data-p="a"><div class="pl">(a) State the domain of the graph.</div><div class="work" style="--h:110px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Leftmost point <span class="tex">x=-4</span>, rightmost point <span class="tex">x=4</span>, unbroken in between.<br><b>Domain: <span class="tex">x</span> from <span class="tex">-4</span> to <span class="tex">4</span>.</b></div></div></div>
+      <div class="part" data-p="b"><div class="pl">(b) State the range of the graph. <span class="muted">(Hint: look at the whole curve, not just the two ends.)</span></div><div class="work" style="--h:130px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">The lowest point <b>is</b> an endpoint: <span class="tex">y=-3</span> at <span class="tex">(-4,-3)</span>. But the highest point is <b>not</b> an endpoint: the curve peaks at <span class="tex">(0,2)</span>. (The right endpoint only reaches <span class="tex">y=-2</span>.)<br><b>Range: <span class="tex">y</span> from <span class="tex">-3</span> to <span class="tex">2</span>.</b></div></div></div>
+    </div>
+  </div>
+  <div class="space" id="ex4-space"></div>
+  <button class="more" data-more="ex4-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.6 §2: ordered pairs ================= -->
+<section class="card" data-ink="bs2" data-section="5. From Ordered Pairs">
+  <div class="sec-h"><span class="badge">5</span><h2>Domain and Range from a Set of Ordered Pairs</h2></div>
+  <div class="def">Every ordered pair has the form <span class="tex">(x,y)</span>. The <b>domain</b> is every <span class="tex">x</span>-coordinate that appears. The <b>range</b> is every <span class="tex">y</span>-coordinate that appears. A repeated value is written only <b>once</b>.</div>
+  <p>For <span class="tex">(2,5),\ (3,5),\ (4,8),\ (6,1)</span> the <span class="tex">x</span>’s are <span class="tex">2,\ 3,\ 4,\ 6</span> (no repeats), so the domain is <span class="tex">2,\ 3,\ 4,\ 6</span>. The <span class="tex">y</span>’s are <span class="tex">5,\ 5,\ 8,\ 1</span>; the <span class="tex">5</span> repeats, so the range is <span class="tex">1,\ 5,\ 8</span>. List the values from <b>smallest to largest</b>: it makes repeats easy to spot.</p>
+  <div class="explainer" data-explainer="pairs"></div>
+</section>
+
+<!-- ================= from 5.6: the vending machine (Full notes) ================= -->
+<section data-extra class="card" data-ink="bs2b" data-section="5. The vending machine">
+  <h3 class="sub">The vending machine is a relation</h3>
+  <p>Each working button and its snack make a pair: <i>(button, snack)</i>, like <i>(A1, Chips)</i>. The buttons are the inputs and the snacks are the outputs, so the same rules apply.</p>
+  <div class="explainer" data-explainer="machine"></div>
+</section>
+
+<!-- ================= from 5.6 Example 1 ================= -->
+<section class="card example" data-ink="bex1" data-section="Example 5">
+  <div class="ex-head"><span class="ex-tag">Example 5</span><h3>Ordered pairs</h3></div>
+  <p class="q">List the domain and range of each set of ordered pairs.</p>
+  <div class="parts c2">
+    <div class="part"><div class="pl">(a) <span class="tex">(1,4),\ (2,6),\ (3,4),\ (5,9)</span></div><div class="work" style="--h:190px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><span class="tex">x</span>’s: <span class="tex">1,\ 2,\ 3,\ 5</span>: no repeats.<br><span class="tex">y</span>’s: <span class="tex">4,\ 6,\ 4,\ 9</span>: the <span class="tex">4</span> repeats, so write it once.<br><b>Domain: <span class="tex">1,\ 2,\ 3,\ 5</span> &nbsp; Range: <span class="tex">4,\ 6,\ 9</span></b></div></div></div>
+    <div class="part"><div class="pl">(b) <span class="tex">(7,2),\ (7,5),\ (7,8)</span></div><div class="work" style="--h:190px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><span class="tex">x</span>’s: <span class="tex">7,\ 7,\ 7</span>: all the same, so the domain has just one value.<br><span class="tex">y</span>’s: <span class="tex">2,\ 5,\ 8</span>: all different.<br><b>Domain: <span class="tex">7</span> &nbsp; Range: <span class="tex">2,\ 5,\ 8</span></b></div></div></div>
+  </div>
+  <div class="space" id="ex1-space"></div>
+  <button class="more" data-more="ex1-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.6 §3: tables ================= -->
+<section class="card" data-ink="bs3" data-section="6. From a Table">
+  <div class="sec-h"><span class="badge">6</span><h2>Domain and Range from a Table of Values</h2></div>
+  <p>A table lists the same information as a set of ordered pairs, just organized into two rows instead of brackets. The same rule applies: the <b>domain</b> is every value in the <span class="tex">x</span>-row and the <b>range</b> is every value in the <span class="tex">y</span>-row, each written once.</p>
+  <div data-extra><div class="explainer" data-explainer="table"></div></div>
+</section>
+
+<!-- ================= from 5.6 Example 2 ================= -->
+<section class="card example" data-ink="bex2" data-section="Example 6">
+  <div class="ex-head"><span class="ex-tag">Example 6</span><h3>Tables of values</h3></div>
+  <p class="q">State the domain and range of each relation given by a table of values.</p>
+  <div class="parts c2">
+    <div class="part"><div class="pl">(a)<div class="u5l6-fig" data-fig-of="u5l6" data-fig="e2a"></div></div><div class="work" style="--h:170px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Read straight off the rows (no repeats in either).<br><b>Domain: <span class="tex">0,\ 1,\ 2,\ 3,\ 4</span></b><br><b>Range: <span class="tex">2,\ 4,\ 6,\ 8,\ 10</span></b></div></div></div>
+    <div class="part"><div class="pl">(b)<div class="u5l6-fig" data-fig-of="u5l6" data-fig="e2b"></div></div><div class="work" style="--h:170px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">The <span class="tex">y</span>-row is <span class="tex">5,\ 2,\ 5,\ 2</span>: only two different values, each written once.<br><b>Domain: <span class="tex">-3,\ -1,\ 1,\ 3</span></b><br><b>Range: <span class="tex">2,\ 5</span></b></div></div></div>
+  </div>
+  <div class="space" id="ex2-space"></div>
+  <button class="more" data-more="ex2-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.6 §4: set notation ================= -->
+<section class="card" data-ink="bs4" data-section="7. Set Notation">
+  <div class="sec-h"><span class="badge">7</span><h2>Formal Set Notation for Domain and Range</h2></div>
+  <div class="def">Mathematicians write these lists inside <b>curly braces</b> <span class="tex">\{\ \ \}</span> to show they form a <b>set</b>: a collection of values with <b>no repeats</b>. The demonstration in Section 2 becomes <span class="tex">D=\{2,\ 3,\ 4,\ 6\}</span> and <span class="tex">R=\{1,\ 5,\ 8\}</span>.</div>
+  <div data-extra><div class="explainer" data-explainer="setNote"></div></div>
+</section>
+
+<!-- ================= from 5.6 §4: a list or an inequality ================= -->
+<section class="card" data-ink="bs4b" data-section="7. A list or an inequality?">
+  <h3 class="sub">When a list is impossible</h3>
+  <p>Some relations have infinitely many values. They can’t be listed, so we describe them with an <b>inequality</b> instead. An <b>arrow</b> on the end of a graph means it <b>keeps going forever</b>: a ray that starts at <span class="tex">(2,1)</span> and rises forever up and to the right has every <span class="tex">y</span>-value <span class="tex">1</span> or greater, so its range is <span class="tex">y\ge 1</span>. A continuous piece with <b>solid dots at both ends</b> works the same way: “<span class="tex">x</span> from <span class="tex">-3</span> to <span class="tex">4</span>” (Lesson 5) is written <span class="tex">-3\le x\le 4</span>.</p>
+  <div class="u5l6-2q">
+    <div class="u5l6-qd"><span class="u5l6-qtag">A list</span> a few separate values (dots, pairs, a table): <span class="tex">D=\{2,\ 4,\ 6\}</span></div>
+    <div class="u5l6-qr"><span class="u5l6-qtag">An inequality</span> a continuous or unending relation (no gaps, or an arrow): <span class="tex">x\ge 0</span>, <span class="tex">-3\le x\le 4</span></div>
+  </div>
+  <div class="explainer" data-explainer="listOrIneq"></div>
+  <div class="tip watch"><div class="tip-ic">!</div><div><b>Read the symbol out loud.</b> <span class="tex">\ge</span> is “greater than or equal to” and <span class="tex">\le</span> is “less than or equal to”. “<span class="tex">0</span> or greater” is <span class="tex">x\ge 0</span>; “<span class="tex">6</span> or less” is <span class="tex">x\le 6</span>. The “or equal” part means the starting value itself is included.</div></div>
+</section>
+
+<!-- ================= from 5.6 Example 3 ================= -->
+<section class="card example" data-ink="bex3" data-section="Example 7">
+  <div class="ex-head"><span class="ex-tag">Example 7</span><h3>Set notation, or an inequality</h3></div>
+  <p class="q">Write the domain and range using set notation (or an inequality where a list is impossible).</p>
+  <div class="parts c3">
+    <div class="part"><div class="pl">(a) The ordered pairs <span class="tex">(2,5),\ (4,5),\ (6,9),\ (8,3)</span>.</div><div class="work" style="--h:230px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><span class="tex">x</span>’s: <span class="tex">2,\ 4,\ 6,\ 8</span>. <span class="tex">y</span>’s: <span class="tex">5,\ 5,\ 9,\ 3</span>, so <span class="tex">3,\ 5,\ 9</span>.<br><b><span class="tex">D=\{2,\ 4,\ 6,\ 8\}</span></b><br><b><span class="tex">R=\{3,\ 5,\ 9\}</span></b></div></div></div>
+    <div class="part"><div class="pl">(b) The table below.<div class="u5l6-fig" data-fig-of="u5l6" data-fig="e3b"></div></div><div class="work" style="--h:160px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Every output is <span class="tex">7</span>, so the range is a one-value set.<br><b><span class="tex">D=\{-4,\ -2,\ 0,\ 2\}</span></b><br><b><span class="tex">R=\{7\}</span></b></div></div></div>
+    <div class="part"><div class="pl">(c) A ray starts at <span class="tex">(0,0)</span> and rises forever up and to the right, with an arrow at the end. Write the domain and the range using inequalities.<div class="u5l6-fig" data-fig-of="u5l6" data-fig="e3c"></div></div><div class="work" style="--h:100px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">The ray never ends, so the values can’t be listed: use inequalities.<br><b>D: <span class="tex">x\ge 0</span></b><br><b>R: <span class="tex">y\ge 0</span></b></div></div></div>
+  </div>
+  <div class="space" id="ex3-space"></div>
+  <button class="more" data-more="ex3-space">+ More space</button>
+</section>
+
+<!-- ================= practice break (one per lesson at most) ================= -->
+<section class="card practice" data-ink="p1" data-section="Practice: Questions 1–12">
+  <div class="pr-k">Your turn</div>
+  <h2>Assignment 5 · Questions 1–12</h2>
+  <p class="pr-t">Domain and range from graphs, ordered pairs and tables, in set notation or as an inequality.</p>
+  <div class="pr-chips n3"><span><b>1–5</b>From a graph</span><span><b>6–8</b>Ordered pairs and tables</span><span><b>9–12</b>Set notation and inequalities</span></div>
+  <div class="pr-foot"><span>We carry on when most of the class has reached Question 8.</span><a class="pill" href="../../../#/lesson/u5l56">Open the Practice site</a></div>
+</section>
+
+<!-- ================= stand up break ================= -->
+<section class="card standup" data-ink="standup" data-section="Stand Up Break!" data-standup="u5l5"></section>
+
+<!-- ================= from 5.5 §5: everyday graphs ================= -->
+<section class="card" data-ink="s5" data-section="8. Everyday Graphs">
+  <div class="sec-h"><span class="badge">8</span><h2>Domain and Range in Everyday Graphs</h2></div>
+  <p>When a graph tells the story of a real situation, the domain and range only include values that <b>make sense</b>. On a height-versus-time graph, <b>time cannot be negative</b>: the situation only exists once it begins. Always ask what is happening in real life before you write the domain and range.</p>
+  <div class="explainer" data-explainer="rocket"></div>
+</section>
+
+<!-- ================= from 5.5 Example 5 ================= -->
+<section class="card example" data-ink="ex5" data-section="Example 8">
+  <div class="ex-head"><span class="ex-tag">Example 8</span><h3>A toy rocket</h3></div>
+  <p class="q">A toy rocket is launched straight up from the ground. The graph shows the rocket’s height, <span class="tex">h</span> metres, after <span class="tex">t</span> seconds. It peaks at <span class="tex">20</span>&nbsp;m when <span class="tex">t=3</span>&nbsp;s and lands at <span class="tex">t=6</span>&nbsp;s.</p>
+  <div class="u5l5-exg">
+    <div class="u5l5-fig" data-fig-of="u5l5" data-fig="e5"></div>
+    <div class="parts c1">
+      <div class="part" data-p="a"><div class="pl">(a) State the domain of the graph (in seconds).</div><div class="work" style="--h:90px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">The flight starts at <span class="tex">t=0</span> (launch) and ends at <span class="tex">t=6</span> (landing).<br><b>Domain: <span class="tex">t</span> from <span class="tex">0</span> to <span class="tex">6</span> seconds.</b></div></div></div>
+      <div class="part" data-p="b"><div class="pl">(b) State the range of the graph (in metres).</div><div class="work" style="--h:90px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Lowest height <span class="tex">0</span>&nbsp;m (on the ground at the start and the end); highest height <span class="tex">20</span>&nbsp;m at the peak.<br><b>Range: <span class="tex">h</span> from <span class="tex">0</span> to <span class="tex">20</span> metres.</b></div></div></div>
+      <div class="part" data-p="c"><div class="pl">(c) Explain why the domain of this graph could not include negative values of <span class="tex">t</span>.</div><div class="work" style="--h:100px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">A negative <span class="tex">t</span> would mean “before the rocket was launched.” The situation only exists from the moment of launch onward, so time starts at <span class="tex">0</span> and no negative <span class="tex">t</span>-values make sense.</div></div></div>
+    </div>
+  </div>
+  <div class="space" id="ex5-space"></div>
+  <button class="more" data-more="ex5-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.6 §5: a real situation can limit the domain ================= -->
+<section class="card" data-ink="bs5b" data-section="8. Real situations">
+  <h3 class="sub">A real situation can limit the domain</h3>
+  <p>When a relation comes from real life, the situation itself can set limits: a store may sell only so many, a worker may work only so many hours. An answer that would need more than the limit is <b>not</b> possible, even if the arithmetic works.</p>
+  <div data-extra><div class="explainer" data-explainer="real"></div></div>
+</section>
+
+<!-- ================= from 5.6 Example 5 ================= -->
+<section class="card example" data-ink="bex5" data-section="Example 9">
+  <div class="ex-head"><span class="ex-tag">Example 9</span><h3>Deshawn’s part-time job</h3></div>
+  <p class="q">Deshawn earns $12 per hour at his part-time job. He can work at most <span class="tex">10</span> hours per week at this job. The table shows his earnings, <span class="tex">E</span> dollars, for various numbers of hours worked, <span class="tex">h</span>.</p>
+  <div class="u5l6-fig" data-fig-of="u5l6" data-fig="e5"></div>
+  <div class="parts c3">
+    <div class="part"><div class="pl">(a) State the domain and range of this relation using set notation.</div><div class="work" style="--h:200px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Hours are the inputs, earnings the outputs:<br><b><span class="tex">D=\{2,\ 4,\ 6,\ 8,\ 10\}</span></b><br><b><span class="tex">R=\{24,\ 48,\ 72,\ 96,\ 120\}</span></b></div></div></div>
+    <div class="part"><div class="pl">(b) Explain why <span class="tex">h</span> cannot be greater than <span class="tex">10</span> in this situation.</div><div class="work" style="--h:200px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Deshawn is allowed to work <b>at most 10 hours</b> per week at this job, so 11 or 12 hours is not possible. The situation itself limits the domain.</div></div></div>
+    <div class="part"><div class="pl">(c) Could Deshawn earn $144 in one week at this job? Explain.</div><div class="work" style="--h:200px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><b>No.</b> Earning $144 would take <span class="tex">144\div 12=12</span> hours, but he can work at most 10 hours, so the most he can earn in a week is <span class="tex">10\times\$12=\$120</span>.</div></div></div>
+  </div>
+  <div class="space" id="ex5-space"></div>
+  <button class="more" data-more="ex5-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.6 §5: combining skills (Full notes) ================= -->
+<section data-extra class="card" data-ink="bs5" data-section="Extra: Combining Skills">
+  <div class="sec-h"><span class="badge">8</span><h2>Combining Skills</h2></div>
+  <p>We can now find the domain and range of a relation however it is presented, as <b>ordered pairs</b>, a <b>table</b> or a <b>graph</b>, and write the answer in proper set notation. Whatever the form: inputs give the domain, outputs give the range, each value once.</p>
+  <div class="u5l6-3f">
+    <div><b>Ordered pairs</b>the first numbers <span class="tex">\to D</span><br>the second numbers <span class="tex">\to R</span></div>
+    <div><b>Table</b>the <span class="tex">x</span>-row <span class="tex">\to D</span><br>the <span class="tex">y</span>-row <span class="tex">\to R</span></div>
+    <div><b>Graph (dots)</b>read each dot’s <span class="tex">(x,y)</span>,<br>then the same as pairs</div>
+  </div>
+</section>
+
+<!-- ================= from 5.6 Example 4 (Full notes) ================= -->
+<section data-extra class="card example" data-ink="bex4" data-section="Extra example">
+  <div class="ex-head"><span class="ex-tag">Extra example</span><h3>Three forms, one method</h3></div>
+  <p class="q">State the domain and range, using set notation, of each relation below.</p>
+  <div class="parts c3">
+    <div class="part"><div class="pl">(a) <span class="tex">(-3,8),\ (-1,8),</span> <span class="tex">(1,2),\ (3,-4)</span></div><div class="work" style="--h:250px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><b><span class="tex">D=\{-3,\ -1,\ 1,\ 3\}</span></b><br><span class="tex">y</span>’s are <span class="tex">8,\ 8,\ 2,\ -4</span>, so<br><b><span class="tex">R=\{-4,\ 2,\ 8\}</span></b></div></div></div>
+    <div class="part"><div class="pl">(b) The table shows five ordered pairs.<div class="u5l6-fig" data-fig-of="u5l6" data-fig="e4b"></div></div><div class="work" style="--h:180px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans"><b><span class="tex">D=\{1,\ 2,\ 3,\ 4,\ 5\}</span></b><br><b><span class="tex">R=\{3,\ 6,\ 9,\ 12,\ 15\}</span></b><br>(no repeats to remove)</div></div></div>
+    <div class="part"><div class="pl">(c) The graph shows four points.<div class="u5l6-fig" data-fig-of="u5l6" data-fig="e4c"></div></div><div class="work" style="--h:100px"></div><div class="ansrow"><button class="reveal">Answer</button><div class="ans">Read the four dots: <span class="tex">(-4,-2),\ (-2,1),</span> <span class="tex">(0,1),\ (3,5)</span>.<br><b><span class="tex">D=\{-4,\ -2,\ 0,\ 3\}</span></b><br>The <span class="tex">y</span>-value <span class="tex">1</span> occurs twice:<br><b><span class="tex">R=\{-2,\ 1,\ 5\}</span></b></div></div></div>
+  </div>
+  <div class="space" id="ex4-space"></div>
+  <button class="more" data-more="ex4-space">+ More space</button>
+</section>
+
+<!-- ================= from 5.5: putting it together (Full notes) ================= -->
+<section data-extra class="card" data-ink="s5b" data-section="8. Putting it together">
+  <h3 class="sub">Putting it together</h3>
+  <p>Every question today came down to the same few checks. Dots or unbroken? Leftmost to rightmost? Lowest to highest, scanning the whole graph? And in a real situation: does it make sense?</p>
+  <div class="explainer" data-explainer="which"></div>
+</section>
+
+<!-- ================= old 5.5 warm-up (Full notes) ================= -->
+<section data-extra class="card warm wf" data-ink="warm" data-section="Extra: Shadow Shapes" id="wu">
+  <div class="wf-head"><span class="badge warm-b">Extra</span><h2>Shadow Shapes</h2>
+  <p class="wf-rule">Sun <b>above</b> → a <b>floor</b> shadow. Flashlight at the <b>side</b> → a <b>wall</b> shadow.</p></div>
+  <div class="u5l5-wtop">
+    <div class="u5l5-cbox">
+      <div class="u5l5-ch">The roller coaster</div>
+      <div id="u5l5-coaster"></div>
+      <div class="u5l5-wctl">
+        <button type="button" class="pill small" data-u5l5-light="x">Sun from above</button>
+        <button type="button" class="pill small" data-u5l5-light="y">Flashlight from the side</button>
+      </div>
+    </div>
+    <div class="u5l5-wqs">
+      <div class="bk-wq"><div class="q-line"><div class="q-num">1</div><div><b>Floor</b> shadow: from <span class="tex">x=</span><span class="u5l5-blank"></span> to <span class="tex">x=</span><span class="u5l5-blank"></span>? <button class="pill small" type="button" data-bk-toggle data-u5l5-wq="1">Answer</button></div></div>
+        <div class="u5l5-wa"><div class="bk-ans">From <span class="tex">x=1</span> to <span class="tex">x=9</span>: the track’s left end <span class="tex">(1,2)</span> and right end <span class="tex">(9,3)</span>.</div></div></div>
+      <div class="bk-wq"><div class="q-line"><div class="q-num">2</div><div><b>Wall</b> shadow: from <span class="tex">y=</span><span class="u5l5-blank"></span> to <span class="tex">y=</span><span class="u5l5-blank"></span>? <button class="pill small" type="button" data-bk-toggle data-u5l5-wq="2">Answer</button></div></div>
+        <div class="u5l5-wa"><div class="bk-ans">From <span class="tex">y=1</span> up to <span class="tex">y=6</span>.</div></div></div>
+      <div class="bk-wq"><div class="q-line"><div class="q-num">3</div><div>The track’s two ends are at heights <b>2</b> and <b>3</b>. So what makes the bottom and the top of the wall shadow? <button class="pill small" type="button" data-bk-toggle data-u5l5-wq="3">Answer</button></div></div>
+        <div class="u5l5-wa"><div class="bk-ans">Not the ends! The <b>dip</b> at <span class="tex">(6,1)</span> makes the bottom and the <b>peak</b> at <span class="tex">(3,6)</span> makes the top. The ends are hidden <b>inside</b> the shadow.</div></div></div>
+      <p class="u5l5-social">Your turn: draw the <b>weirdest</b> shape you can that casts the coaster’s two shadows. Compare with a neighbour.</p>
+    </div>
+  </div>
+  <div class="poll wf-poll u5l5-poll">
+    <div class="u5l5-pq">
+      <div class="q-line"><div class="q-num big-one">!</div><div><b>The big one.</b> Which shape casts <b>the same two shadows</b> as the coaster? <b>Guess first!</b></div></div>
+      <div class="u5l5-pbtns"><button class="pill small" type="button" data-poll-reveal>Reveal</button><button class="pill small" type="button" data-u5l5-shine>Shine both lights</button></div>
+    </div>
+    <div class="poll-opts u5l5-popts">
+      <div class="opt"><b>A</b><span class="u5l5-on">Copycat coaster</span><div class="u5l5-mini" data-u5l5-mini="A"></div></div>
+      <div class="opt right"><b>B</b><span class="u5l5-on">Plain ramp</span><div class="u5l5-mini" data-u5l5-mini="B"></div></div>
+      <div class="opt"><b>C</b><span class="u5l5-on">Five balloons</span><div class="u5l5-mini" data-u5l5-mini="C"></div></div>
+    </div>
+    <div class="poll-ans"><b>B, the plain ramp.</b> It runs from <span class="tex">(1,1)</span> to <span class="tex">(9,6)</span>: floor shadow 1 to 9, wall shadow 1 to 6. A perfect match, even though it looks nothing like a coaster.
+      <span class="muted"><b>A</b> dips down to <span class="tex">(6,0)</span>, so its wall shadow is 0 to 6: too long. <b>C</b>: each balloon casts a separate <b>spot</b>, and five spots are not a solid bar.</span>
+      <b>Today:</b> the floor shadow is the <b>domain</b> and the wall shadow is the <b>range</b>.</div>
+  </div>
+</section>
+
+<!-- ================= old 5.6 warm-up (Full notes) ================= -->
+<section data-extra class="card warm wf" data-ink="bwarm" data-section="Extra: The Vending Machine" id="wu2" style="--wf-side: 352px">
+  <div class="wf-head"><span class="badge warm-b">Extra</span><h2>The Vending Machine</h2>
+  <p class="wf-rule">Press a button, get a snack. <b>Button in, snack out.</b> <span class="muted">Tap a button to try it.</span></p></div>
+  <div class="wf-grid"><div class="wf-main">
+    <div class="u5l6-wtop">
+      <div class="u5l6-machine">
+        <div class="u5l6-mh">SNACKS</div>
+        <div id="u5l6-vm"></div>
+        <div class="u5l6-tray" id="u5l6-tray">PUSH</div>
+      </div>
+      <div class="u5l6-logbox">
+        <div class="u5l6-lh">What came out <span class="muted">(button, snack)</span></div>
+        <div id="u5l6-log"></div>
+        <button type="button" class="pill small" data-u5l6-all>Press every button</button>
+      </div>
+    </div>
+    <div class="poll wf-poll u5l6-poll">
+      <div class="u5l6-pq">
+        <div class="q-line"><div class="q-num big-one">!</div><div><b>The big one.</b> You have plenty of coins. What is the <b>fewest</b> buttons you must press to taste <b>every</b> kind of snack? <b>Guess first!</b></div></div>
+      </div>
+      <div>
+        <div class="poll-opts u5l6-p4">
+          <div class="opt"><b>A</b> 9</div>
+          <div class="opt"><b>B</b> 8</div>
+          <div class="opt right"><b>C</b> 5</div>
+          <div class="opt"><b>D</b> 3</div>
+        </div>
+        <button class="pill small" type="button" data-poll-reveal>Reveal</button>
+      </div>
+      <div class="poll-ans"><b>C, 5 presses:</b> one per <b>different</b> snack, like A1, A2, B1, B3, C1. A3 or C3 after A1 is wasted (more Chips). 8 working buttons, but only 5 different snacks!
+        <b>Today:</b> the working buttons (Q3) are the <b>domain</b>; the snacks (Q4) are the <b>range</b>.</div>
+    </div>
+  </div><div class="wf-side">
+    <div class="u5l6-wqs">
+      <div class="bk-wq"><div class="q-line"><div class="q-num">1</div><div>What do you get if you press <b>C1</b>? <button class="pill small" type="button" data-bk-toggle>Answer</button></div></div>
+        <div class="u5l6-wa"><div class="bk-ans">A <b>candy bar</b>.</div></div></div>
+      <div class="bk-wq"><div class="q-line"><div class="q-num">2</div><div>Which buttons give you <b>Chips</b>? <button class="pill small" type="button" data-bk-toggle>Answer</button></div></div>
+        <div class="u5l6-wa"><div class="bk-ans"><b>A1, A3</b> and <b>C3</b>: three buttons, one snack.</div></div></div>
+      <div class="bk-wq"><div class="q-line"><div class="q-num">3</div><div>List every button that <b>works</b>. <button class="pill small" type="button" data-bk-toggle>Answer</button></div></div>
+        <div class="u5l6-wa"><div class="bk-ans">A1, A2, A3, B1, B3, C1, C2, C3: <b>8</b> buttons. B2 gives no snack, so it doesn’t count.</div></div></div>
+      <div class="bk-wq"><div class="q-line"><div class="q-num">4</div><div>List every snack you could get. Write each snack only <b>once</b>. <button class="pill small" type="button" data-bk-toggle>Answer</button></div></div>
+        <div class="u5l6-wa"><div class="bk-ans">Candy bar, Chips, Cookies, Gum, Juice: <b>5</b> snacks.</div></div></div>
+    </div>
+    <div class="bk-wq u5l6-nb"><div class="q-line"><div class="q-num bonus">+</div><div><b>Argue with your neighbour:</b> could 8 working buttons ever sell 10 different snacks? <button class="pill small" type="button" data-bk-toggle>Answer</button></div></div>
+      <div class="u5l6-wa"><div class="bk-ans"><b>No.</b> Each button gives exactly one snack, so 8 buttons give <b>at most</b> 8 different snacks, fewer if some repeat.</div></div></div>
+  </div></div>
+</section>
+
+<!-- ================= summary ================= -->
+<section class="card summary" data-ink="sum" data-section="Summary">
+  <div class="sec-h"><span class="badge">✓</span><h2>Key ideas</h2></div>
+  <div class="sum-grid">
+    <div><b>Domain</b> = the inputs, the <span class="tex">x</span>-values: the <b>floor shadow</b> of a graph, the first numbers of ordered pairs, the top row of a table. <b>Range</b> = the outputs, the <span class="tex">y</span>-values: the <b>wall shadow</b>, the second numbers, the bottom row.</div>
+    <div><b>Discrete</b> (separate dots, pairs, tables): a <b>list</b>, each value once, like <span class="tex">D=\{-4,\ -2,\ 0,\ 3\}</span>. <b>Continuous</b> (unbroken): “<b>from</b> … <b>to</b> …”, like <span class="tex">-3\le x\le 4</span>.</div>
+    <div><b>Scan the whole graph.</b> The highest or lowest point can be a peak or a dip in the middle. <b>Can’t list it?</b> An arrow means it goes on forever: use an inequality, like <span class="tex">x\ge 0</span>, or “all real numbers”.</div>
+    <div><b>Real situations:</b> keep only values that make sense. Time can’t be negative (the rocket: <span class="tex">0\le t\le 6</span>), and Deshawn’s <span class="tex">h</span> can’t be more than <span class="tex">10</span>.</div>
+  </div>
+  <a class="assign" href="../../../#/lesson/u5l56">
+    <div><div class="kicker">Your turn</div><b>Assignment 5 · Questions 13–15</b><div class="muted">Practice on the Math 15 Practice site</div></div><span class="arrow">→</span>
+  </a>
+  <a class="assign next-l" href="../l8/">
+    <div><div class="kicker">Next lesson</div><b>Lesson 6 — Introducing Functions: The Vertical Line Test</b><div class="muted">When each input has exactly one output, and how to see it on a graph</div></div><span class="arrow">→</span>
+  </a>
+  <div class="space" id="sum-space" style="min-height:120px"></div>
+</section>
+
+</main>
+
+<script type="module">
+  import { boot } from '../../js/ui.js';
+  import '../../js/lessons/u5l5.js';
+  import '../../js/lessons/u5l6.js';
+  import { views } from '../../js/views.js';
+  boot({ key: 'u5l56', homeHref: '../../', title: '5.5 Domain and Range' });
+  views();
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../../sw.js').catch(function () {});</script>
+</body>
+</html>

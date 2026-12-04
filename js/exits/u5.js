@@ -618,6 +618,11 @@
   HW.defineExit({ lesson: 'u5l6', calc: true, outcome: 'RF2',
     blurb: 'The range of ordered pairs and the domain of a dot graph in set notation, and the domain and range of a ray as inequalities.',
     questions: [Q(1, 'RF2', 'BEG', 'Range of ordered pairs.', l6q1), Q(2, 'RF2', 'PRG', 'Domain of a graph.', l6q2), Q(3, 'RF2', 'MAS', 'A ray.', l6q3)] });
+  /* Next semester's merged Lesson 5.5 (id u5l56, Lessons 5.5 + 5.6; see js/lessons/u5l6next.js): five of the seven
+     questions above, one or two per box. Listed only while the merged lesson is in the catalog (HW.U5NEXT). */
+  HW.defineExit({ lesson: 'u5l56', calc: true, outcome: 'RF2',
+    blurb: 'The range of ordered pairs, the domain of separate dots, the range of a continuous graph, a flight, and a ray as inequalities.',
+    questions: [Q(1, 'RF2', 'BEG', 'Range of ordered pairs.', l6q1), Q(2, 'RF2', 'BEG', 'Domain of separate dots.', l5q2), Q(3, 'RF2', 'PRG', 'Range from a graph.', l5q1), Q(4, 'RF2', 'PRG', 'A flight.', l5q3), Q(5, 'RF2', 'MAS', 'A ray.', l6q3)] });
 
   /* =====================================================================================================
    * Lesson 7 — Using technology to graph (RF5, RF2)

@@ -88,14 +88,15 @@
   function catLesson(id) { var out = null; HW.CATALOG.forEach(function (u) { u.lessons.forEach(function (c) { if (c.id === id) out = { unit: u.unit, num: c.num, title: c.title }; }); }); return out; }
   function lessonTag(def) { var c = catLesson(lessonOf(def)); return c ? 'Lesson ' + c.unit + '.' + c.num : ''; }
 
-  /* ready to launch: a unit test for every unit (js/lessons/uNtest.js) and an exit slip for every lesson (js/exits/uN.js),
+  /* ready to launch: a unit test for every unit (js/lessons/uNtest.js) and an exit slip for every lesson in the catalog
+     (js/exits/uN.js; a slip whose lesson isn't listed, e.g. 5.7 from Jan 20, 2027, isn't offered),
      each with id 'B-<lesson id>'. Until one is edited it isn't in the ledger's Tests sheet: Launch saves it there first
      (under the same id), and Edit saves the edited copy under that id. Deleting the edited copy brings back the original. */
   function builtinDef(l) {
     return { title: l.title, kind: l.exit ? 'exit' : 'test', unit: l.unit, minutes: l.exit ? 10 : l.shortOf ? 40 : 75, timing: 'period', calc: l.calc !== false, shuffle: false, levels: true,
       items: l.items.filter(function (it) { return !TC.NO_TEST[inputType(l, it)]; }).map(function (it) { return { l: l.id, i: it.id }; }) };
   }
-  function builtins() { return Object.keys(HW.lessons).map(function (k) { return HW.lessons[k]; }).filter(function (l) { return l.test && l.items.length; }).map(function (l) { return { id: 'B-' + l.id, def: builtinDef(l), updated: 0, virtual: true, builtin: l.id }; }); }
+  function builtins() { return Object.keys(HW.lessons).map(function (k) { return HW.lessons[k]; }).filter(function (l) { return l.test && l.items.length && (!l.forLesson || catLesson(l.forLesson)); }).map(function (l) { return { id: 'B-' + l.id, def: builtinDef(l), updated: 0, virtual: true, builtin: l.id }; }); }
   TS.builtin = function (lessonId) { var l = HW.lessons[lessonId]; return l && l.test ? { id: 'B-' + l.id, def: builtinDef(l), updated: 0, virtual: true, builtin: l.id } : null; };
   /* every test and exit slip: the saved ones, plus each ready-made one that hasn't been saved (edited or launched) yet */
   function allTests() {

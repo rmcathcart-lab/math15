@@ -23,6 +23,7 @@ const I = {
 const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
 
 export function boot({ key, homeHref = '../../', title = '' }) {
+  if (/^u5l/.test(key)) unit5Next(key, homeHref);
   const sh = Share.setup(key);
   presence(sh, key, homeHref, title);
   if (window.katex) renderTex(document);
@@ -292,6 +293,51 @@ function moreSpace() {
   let raf = 0; const later = () => { if (!raf) raf = requestAnimationFrame(refresh); };
   Ink.onSpace((id, ht) => { const t = document.getElementById(id); if (t) t.style.minHeight = ht || t.dataset.h0 || ''; later(); });
   Ink.onChange(later);
+}
+
+/* ---------- next semester's Unit 5 (js/catalog.js HW.U5NEXT, from Jan 20, 2027 or with ?u5next=1) ----------
+ * 5.5 and 5.6 are one lesson (page u5/l56/), 5.7 is gone, and 5.8–5.12 are shown as 5.6–5.10. The Unit 5 pages
+ * keep their own text; this pass renumbers "Lesson 8"…"Lesson 12" and "5.8"…"5.12" in the page (title bar included),
+ * points links to the old 5.5 / 5.6 pages at the merged page and drops links to 5.7. */
+function unit5Next(key, homeHref) {
+  loadCatalog(homeHref).then((HW) => {
+    if (!HW.U5NEXT) return;
+    const n2 = (n) => String(+n >= 8 ? +n - 2 : n);
+    const fix = (t) => t.replace(/\bLesson (8|9|10|11|12)\b/g, (m, n) => 'Lesson ' + n2(n)).replace(/(^|[^\d.$])5\.(8|9|10|11|12)(?!\d)/g, (m, a, n) => a + '5.' + n2(n))
+      .replace('Lesson 5 — Domain and Range of a Relation, Part 1: Reading From a Graph', 'Lesson 5 — Domain and Range of a Relation');
+    /* the review (5.12 → 5.10) loses its technology section and Example 6, as in the new booklet: later sections and
+       examples move up one, and the assignment's old Questions 13–26 are 12–25 */
+    const review = key === 'u5l12';
+    const fixR = (t) => !review ? t : t.replace(/\bExample (7|8|9|10)\b/g, (m, n) => 'Example ' + (n - 1)).replace('Questions 12–26', 'Questions 12–25').replace('5.5 – 5.7', '5.5');
+    const done = new WeakSet();
+    const walk = (root) => {
+      const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (x) => (x.parentElement && x.parentElement.closest('.katex, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+      const all = []; while (it.nextNode()) all.push(it.currentNode);
+      all.forEach((x) => { if (done.has(x)) return; done.add(x); const v = fixR(fix(x.nodeValue)); if (v !== x.nodeValue) x.nodeValue = v; });
+    };
+    let first = true;
+    const run = () => {
+      if (first) {
+        first = false;
+        document.title = fix(document.title);
+        if (review) {
+          document.querySelectorAll('[data-ink="s6"], [data-ink="ex6"]').forEach((x) => { x.hidden = true; x.style.display = 'none'; x.removeAttribute('data-section'); });
+          document.querySelectorAll('[data-section]').forEach((x) => {
+            const m = /^(\d+)\. /.exec(x.dataset.section), e = /^Example (\d+)$/.exec(x.dataset.section);
+            if (m && +m[1] >= 7) { x.dataset.section = (m[1] - 1) + x.dataset.section.slice(m[1].length); const b = x.querySelector('.sec-h .badge'); if (b) { b.textContent = String(m[1] - 1); done.add(b.firstChild); } }
+            if (e && +e[1] >= 7) x.dataset.section = 'Example ' + (e[1] - 1);
+          });
+        }
+        const seen = new Set();
+        document.querySelectorAll('a[href="../l5/"], a[href="../l6/"]').forEach((a) => { if (seen.has(a.parentElement)) a.remove(); else { seen.add(a.parentElement); a.setAttribute('href', '../l56/'); } });
+        document.querySelectorAll('a[href="../l7/"]').forEach((a) => a.remove());
+        document.querySelectorAll('a[href="../l56/"] .rn').forEach((x) => { x.textContent = '5.5'; done.add(x.firstChild); });
+        document.querySelectorAll('a[href="../l56/"] small').forEach((x) => { if (review) { x.textContent = 'Example 5, Challenge 2(b)'; done.add(x.firstChild); } });
+      }
+      walk(document.body);
+    };
+    run(); setTimeout(run, 400); setTimeout(run, 1500); // again once the toolbar and the page's own script have drawn (each text node is renumbered once)
+  }).catch(() => {});
 }
 
 /* ---------- lesson list (tap the lesson title in the toolbar) ----------
