@@ -9,7 +9,7 @@
  *   Part C (inequalities, set notation)  9 ← 5.6 Q6, 10 ← Q8, 11 ← Q10, 12 ← Q14
  *   Part D (real situations, concepts)   13 ← 5.5 Q9, 14 ← 5.6 Q11, 15 ← 5.6 Q12
  * Extra Practice: E1–E7 ← 5.5 Q4, 6, 8, 10, 11, 12, 13 · E8–E13 ← 5.6 Q1, 5, 7, 9, 13, 15 ·
- *   E14–E31 ← 5.5 Extra Practice 1–18 · E32–E51 ← 5.6 Extra Practice 1–20.
+ *   E14–E31 ← 5.5 Extra Practice 1–18 · E32–E51 ← 5.6 Extra Practice 1–20 (their parts relettered B–I, as in the booklet).
  * The merged booklet lesson (u5_L05 in the Semester 2 copy of the Unit 5 booklet) has the same numbering. */
 (function (root) {
   'use strict';
@@ -59,8 +59,11 @@
   var EXTRA = [
     [A, 4, false, 'Extra practice A — More from the lesson'], [A, 6, false], [A, 8, false], [A, 10, false], [A, 11, false], [A, 12, false], [A, 13, false],
     [B, 1, false], [B, 5, false], [B, 7, false], [B, 9, false], [B, 13, false], [B, 15, false]];
-  A.extra.forEach(function (q, i) { EXTRA.push([A, q.num, true, i === 0 ? 'Extra practice B — Reading graphs' : null]); });
-  B.extra.forEach(function (q, i) { EXTRA.push([B, q.num, true, i === 0 ? 'Extra practice C — Pairs, tables, inequalities and set notation' : null]); });
+  /* the two old Extra Practice sets keep their part names, lettered on from B (as in the booklet: Parts B–I) */
+  var letter = 1;
+  function part(q) { return q.section ? String(q.section).replace(/^Extra Practice [A-Z]\b/, 'Extra practice ' + 'ABCDEFGHIJKL'.charAt(letter++)) : null; }
+  A.extra.forEach(function (q) { EXTRA.push([A, q.num, true, part(q)]); });
+  B.extra.forEach(function (q) { EXTRA.push([B, q.num, true, part(q)]); });
 
   HW.defineLesson({
     id: 'u5l56', unit: 5, num: '5', title: 'Domain and Range of a Relation', outcome: 'RF2',

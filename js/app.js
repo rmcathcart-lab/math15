@@ -876,7 +876,10 @@
   // Assignments and extra practice to print (2026-11-12): unit → [assignment pages, extra practice pages]. Made by
   // "Claude's Playground/make_assignments_only.py" (assignments) and the unit's Extra Practice booklet; copies in assets/notes.
   var PRINT_PAGES = { 1: [17, 32], 2: [21, 43], 3: [14, 34], 4: [23, 45], 5: [32, 70], 6: [22, 49], 7: [24, 54], 8: [22, 47] };
-  function notesUrl(u, kind) { return 'assets/notes/math15-unit-' + u + '-' + (kind || 'notes') + '.pdf'; }
+  /* next semester's Unit 5 (js/catalog.js HW.U5NEXT, from Jan 20, 2027): the Semester 2 booklet (5.5 + 5.6 merged, no 5.7),
+     saved as math15-unit-5-*-s2.pdf from "Math 15/Semester 2 Updates/Unit 5 - Relations and Functions" */
+  if (HW.U5NEXT) { NOTES_PAGES[5] = 22; PRINT_PAGES[5] = [27, 66]; }
+  function notesUrl(u, kind) { return 'assets/notes/math15-unit-' + u + '-' + (kind || 'notes') + (u === 5 && HW.U5NEXT ? '-s2' : '') + '.pdf'; }
   function printPdf(url) {
     var ios = /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     if (ios) { window.open(url, '_blank', 'noopener'); return; }
