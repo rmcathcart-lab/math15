@@ -101,7 +101,17 @@
   /* every test and exit slip: the saved ones, plus each ready-made one that hasn't been saved (edited or launched) yet */
   function allTests() {
     var saved = TS.tests || [], have = {}; saved.forEach(function (t) { have[t.id] = 1; });
-    return saved.map(function (t) { var m = /^B-(.+)$/.exec(t.id || ''); if (m && HW.lessons[m[1]]) { t.builtin = m[1]; } return t; }).concat(builtins().filter(function (b) { return !have[b.id]; }));
+    return saved.map(function (t) {
+      var m = /^B-(.+)$/.exec(t.id || ''), l = m && HW.lessons[m[1]];
+      if (l) {
+        t.builtin = m[1];
+        /* a ready-made exit slip saved (launched or edited) under its old number keeps that title in the sheet; show the
+           number it has now (next semester's Unit 5: 5.8 → 5.6 …), and mark one whose lesson is no longer listed
+           (5.5, 5.6, 5.7 from Jan 20, 2027) as old, so it isn't mistaken for the merged 5.5. Display only: nothing is saved. */
+        if (l.exit && t.def && /^Exit Slip \d+\.\d+( \(old\))?$/.test(t.def.title || '')) t.def.title = catLesson(l.forLesson) ? l.title : t.def.title.replace(/ \(old\)$/, '') + ' (old)';
+      }
+      return t;
+    }).concat(builtins().filter(function (b) { return !have[b.id]; }));
   }
   TS.all = allTests;
   /* Math 15 (2026-11-19): the short unit tests became "Unit N Test" and the full ones "Unit N Test (extended)", and the

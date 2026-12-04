@@ -308,7 +308,7 @@ function unit5Next(key, homeHref) {
     /* the review (5.12 → 5.10) loses its technology section and Example 6, as in the new booklet: later sections and
        examples move up one, and the assignment's old Questions 13–26 are 12–25 */
     const review = key === 'u5l12';
-    const fixR = (t) => !review ? t : t.replace(/\bExample (7|8|9|10)\b/g, (m, n) => 'Example ' + (n - 1)).replace('Questions 12–26', 'Questions 12–25').replace('5.5 – 5.7', '5.5');
+    const fixR = (t) => !review ? t : t.replace(/\bExample (7|8|9|10)\b/g, (m, n) => 'Example ' + (n - 1)).replace('Questions 12–26', 'Questions 12–25').replace('5.5 – 5.7', '5.5').replace(', a graph, a list or a calculator screen', ', a graph or a list');
     const done = new WeakSet();
     const walk = (root) => {
       const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (x) => (x.parentElement && x.parentElement.closest('.katex, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
