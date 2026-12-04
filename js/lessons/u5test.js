@@ -2,6 +2,7 @@
  * built (BEG / PRG / MAS boxes, mostly typed or graphical answers, keys built from the generated numbers, `bad` answers
  * with u5t- codes, worked solutions and hints) but pitched at Math 15 and NOT based on the Math 15 multiple-choice paper
  * tests. One 75-minute class, scientific calculator allowed; 19 questions / 39 parts.
+ * Lesson 7 (technology / graphing-calculator windows) is NOT on this test: Ryan's classes skipped it (2026-12-04).
  *
  * Boxes kept: RF1, RF2 and RF8 have Beginning, Progressing and Mastery boxes (3 parts each). RF4 (linear patterns) and
  * RF5 (intercepts) have only Beginning and Progressing boxes (3 parts each): Units 6–7 assess them in depth. Three parts
@@ -19,8 +20,8 @@
  *                constant time on a story graph (L11); the vertical line test on four graphs and "which input breaks
  *                it?" for pairs / a table / a mapping diagram (L8); domain and range of a continuous graph that bends,
  *                as inequalities or set notation (L5, L6); a pattern given in words: Figure 12, plot Figures 1–5, missing
- *                outputs in a table (L2, L3); intercepts in context, their meanings, and a calculator window that shows
- *                both intercepts (L4, L7); h(−3) with a negative input, solve h(x) = k, and x so that f(x) = k from a
+ *                outputs in a table (L2, L3); intercepts in context, their meanings, and reasoning about
+ *                how many intercepts a graph can have (L4); h(−3) with a negative input, solve h(x) = k, and x so that f(x) = k from a
  *                graph (L9, L10).
  *   Mastery    — Math 15's hardest assignment / extra-practice items, clearly easier than the 10C Mastery box: sketch a
  *                fill–soak–drain story from given times and heights and find the draining rate (L11 Ex 4); why a sketch
@@ -28,7 +29,7 @@
  *                a function, and decide whether a function could have a given domain and range (L8, EP12); realistic
  *                domain and range from a context with restrictions (L10 #13–14, L12 #23–24); interpret C(a) = b in
  *                context and use it (L9 Ex 5, L12 #26); find and correct a student's d(4) = 2 error (L10 #8).
- * Coverage: L1 Q1b · L2 Q3, Q4, Q11 · L3 Q1a, Q11c · L4 Q5, Q12a–b · L5 Q10, Q17 · L6 Q1c, Q16 · L7 Q12c, Q17 ·
+ * Coverage: L1 Q1b · L2 Q3, Q4, Q11 · L3 Q1a, Q11c · L4 Q5, Q12a–b · L5 Q10, Q17 · L6 Q1c, Q16 ·
  *           L8 Q9, Q16 · L9 Q6, Q13a–b, Q18 · L10 Q6c, Q13c, Q19 · L11 Q2, Q7, Q8, Q14, Q15 · L12 (review) Q17, Q18.
  * Notation: Math 15 writes a continuous domain or range as an inequality (−4 ≤ x ≤ 3, y ≥ 2) and a discrete one as a list
  * in braces; set-builder notation and intervals are accepted too, "x ∈ ℝ" is not required, and a list may be in any order
@@ -947,21 +948,32 @@
             t(pT([0, q.y0])) + ': ' + c.vint(q) + '<br>' + t(pT([q.x0, 0])) + ': ' + c.hint(q) + '<br>The vertical intercept is the starting value; the horizontal intercept is when the quantity reaches zero.',
             ['At the vertical intercept, ' + t(c.xn + '=0') + ' (the start). At the horizontal intercept, ' + t(c.yn + '=0') + ' (nothing left).'], 'meaning of intercepts: ' + q.kind, 'u5t-mean-one', 'u5t-mean');
         } },
-        { id: '12c', sub: 'c', outcome: 'RF5', level: 'PRG', make: function (r) {
-          var w = find(function () { var m = r.pick([2, 3, 4, 5, 6, 8]) * (r.chance(0.6) ? 1 : -1), p = r.pick([4, 5, 6, 7, 8, 9, 10, 12]) * (r.chance(0.7) ? 1 : -1); return { m: m, p: p, b: -m * p }; },
-            function (w) { return Math.abs(w.b) >= 12 && Math.abs(w.b) <= 72; }, { m: 5, p: 8, b: -40 });
-          var nm = r.pick(NAMES), r5 = function (v, up) { return up ? Math.ceil(v / 5) * 5 : Math.floor(v / 5) * 5; };
-          var xmin = Math.min(0, w.p) - 2, xmax = Math.max(0, w.p) + 2, ymin = r5(Math.min(0, w.b) - 5, false), ymax = r5(Math.max(0, w.b) + 5, true);
-          var wy0 = r5(Math.min(0, -w.b) - 5, false), wy1 = r5(Math.max(0, -w.b) + 5, true);
-          var win = function (a, b, c, d) { return t('x\\!:\\ [' + a + ',\\ ' + b + '],\\quad y\\!:\\ [' + c + ',\\ ' + d + ']'); };
-          var eq = 'y=' + lin(w.m, w.b);
-          var o = [{ html: win(xmin, xmax, ymin, ymax), right: true },
-            { html: win(-10, 10, -10, 10) + ' (the standard window)', why: 'The ' + t('y') + '-intercept is ' + t(pT([0, w.b])) + ', and ' + t(w.b) + ' is outside ' + t('-10\\le y\\le 10') + ': the standard window cuts it off.' },
-            { html: win(ymin, ymax, xmin, xmax), why: 'The two ranges are swapped: the ' + t('x') + '-intercept ' + t(w.p) + ' must fit in the ' + t('x') + ' range, and the ' + t('y') + '-intercept ' + t(w.b) + ' in the ' + t('y') + ' range.' },
-            { html: win(xmin, xmax, wy0, wy1), why: 'Check the sign of the ' + t('y') + '-intercept: at ' + t('x=0') + ', ' + t('y=' + w.b) + ', which is outside ' + t('y\\!:\\ [' + wy0 + ',\\ ' + wy1 + ']') + '.' }];
-          return P.mc(r, 'A different relation: ' + nm + ' graphs ' + t(eq) + ' on a graphing calculator. Find its intercepts, then choose the window that shows <b>both</b> intercepts.', o,
-            t('x') + '-intercept: set ' + t('y=0') + ': ' + t('0=' + lin(w.m, w.b) + ',\\ x=' + w.p) + ', the point ' + t(pT([w.p, 0])) + '. ' + t('y') + '-intercept: set ' + t('x=0') + ': ' + t('y=' + w.b) + ', the point ' + t(pT([0, w.b])) + '.<br>A good window reaches a little past both: ' + win(xmin, xmax, ymin, ymax) + '. The standard window only shows ' + t('y') + '-values from ' + t('-10') + ' to ' + t('10') + '.',
-            ['Find the intercepts first: set ' + t('y=0') + ' for the ' + t('x') + '-intercept and ' + t('x=0') + ' for the ' + t('y') + '-intercept.', 'Xmin/Xmax must reach past the ' + t('x') + '-intercept; Ymin/Ymax past the ' + t('y') + '-intercept.'], 'window for ' + eq);
+        // Was "choose a graphing-calculator window" (Lesson 7). Ryan's Math 15 classes skipped Lesson 7 (most students have
+        // no graphing calculator), so 12(c) is now Lesson 4's intercept reasoning (Assignment 4 Q8(c)(d), Q13). New id
+        // '12d' (still part (c)) so an answer saved for the old window question is never marked against this one.
+        { id: '12d', sub: 'c', outcome: 'RF5', level: 'PRG', make: function (r) {
+          var nm = r.pick(NAMES), kind = r.pick(['line', 'line', 'origin', 'curve']);
+          if (kind === 'line') return P.mc(r, 'A different graph: ' + nm + ' says, “A straight line that is not horizontal or vertical can cross the ' + t('x') + '-axis twice, so it can have two ' + t('x') + '-intercepts.” Is ' + nm + ' correct?', [
+              { html: '<b>No.</b> A straight line keeps going in the same direction, so once it crosses the ' + t('x') + '-axis it can never come back to cross it again: it has exactly one ' + t('x') + '-intercept.', right: true },
+              { html: '<b>Yes.</b> A line goes on forever, so it can cross the ' + t('x') + '-axis as many times as it likes.', why: 'Going on forever doesn’t mean turning around: a straight line never changes direction, so it can’t come back to the axis.' },
+              { html: '<b>No.</b> A straight line never has an ' + t('x') + '-intercept.', why: 'A slanted line always crosses the ' + t('x') + '-axis exactly once. Only a horizontal line like ' + t('y=3') + ' can miss it.' },
+              { html: '<b>Yes.</b> A line has two intercepts, so both can be on the ' + t('x') + '-axis.', why: 'A slanted line has one ' + t('x') + '-intercept and one ' + t('y') + '-intercept: one on each axis.' }],
+            'Try to draw it: once a straight line crosses the ' + t('x') + '-axis, it keeps going the same way and moves farther from the axis. To cross again it would have to bend, and then it would not be a straight line. A slanted line has exactly one ' + t('x') + '-intercept.',
+            ['Try to draw a straight line that crosses the ' + t('x') + '-axis two times.'], 'can a line have two x-intercepts');
+          if (kind === 'origin') return P.mc(r, 'A different graph: ' + nm + ' says, “The point ' + t('(0,\\ 0)') + ' can never be an intercept, because an intercept needs one coordinate that is not zero.” Is ' + nm + ' correct?', [
+              { html: '<b>No.</b> ' + t('(0,\\ 0)') + ' is on both axes, so a graph through the origin has ' + t('(0,\\ 0)') + ' as its ' + t('x') + '-intercept <b>and</b> its ' + t('y') + '-intercept.', right: true },
+              { html: '<b>Yes.</b> An intercept must have one coordinate that is not zero.', why: 'An ' + t('x') + '-intercept only needs ' + t('y=0') + ', and a ' + t('y') + '-intercept only needs ' + t('x=0') + '. ' + t('(0,\\ 0)') + ' has both.' },
+              { html: '<b>No.</b> ' + t('(0,\\ 0)') + ' can be the ' + t('x') + '-intercept, but never the ' + t('y') + '-intercept.', why: 'At ' + t('(0,\\ 0)') + ', ' + t('x=0') + ' too, so it is on the ' + t('y') + '-axis as well.' },
+              { html: '<b>Yes.</b> A graph through the origin has no intercepts.', why: 'It crosses both axes at the origin, so it does have intercepts: both at ' + t('(0,\\ 0)') + '.' }],
+            'An ' + t('x') + '-intercept has ' + t('y=0') + ' and a ' + t('y') + '-intercept has ' + t('x=0') + '. The origin ' + t('(0,\\ 0)') + ' has both, so a graph through it (for example ' + t('y=2x') + ') has ' + t('(0,\\ 0)') + ' as both intercepts.',
+            ['What has to be true for a point to be on the ' + t('x') + '-axis? On the ' + t('y') + '-axis?'], 'can the origin be both intercepts');
+          return P.mc(r, 'A different graph: ' + nm + ' says, “Every graph has exactly one ' + t('x') + '-intercept and one ' + t('y') + '-intercept.” Is ' + nm + ' correct?', [
+              { html: '<b>No.</b> A curved graph, like a U-shaped curve, can cross the ' + t('x') + '-axis more than once, so it can have two (or more) ' + t('x') + '-intercepts.', right: true },
+              { html: '<b>Yes.</b> Each axis is crossed exactly once by any graph.', why: 'A U-shaped curve can come down, cross the ' + t('x') + '-axis, turn and cross it again.' },
+              { html: '<b>No.</b> Every graph has exactly two ' + t('x') + '-intercepts.', why: 'A slanted straight line has only one ' + t('x') + '-intercept.' },
+              { html: '<b>Yes.</b> Only straight lines are graphs.', why: 'Curves are graphs too (for example the path of a ball or a U-shaped curve).' }],
+            'Straight slanted lines have one ' + t('x') + '-intercept, but curves can turn around: a U-shaped curve that dips below the ' + t('x') + '-axis crosses it twice, so it has two ' + t('x') + '-intercepts.',
+            ['Picture a U-shaped curve whose bottom is below the ' + t('x') + '-axis. How many times does it cross that axis?'], 'graphs can have more than one x-intercept');
         } }] },
 
     /* ======================= RF8 — PRG ======================= */
