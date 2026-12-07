@@ -93,7 +93,7 @@
      each with id 'B-<lesson id>'. Until one is edited it isn't in the ledger's Tests sheet: Launch saves it there first
      (under the same id), and Edit saves the edited copy under that id. Deleting the edited copy brings back the original. */
   function builtinDef(l) {
-    return { title: l.title, kind: l.exit ? 'exit' : 'test', unit: l.unit, minutes: l.exit ? 10 : l.shortOf ? 40 : 75, timing: 'period', calc: l.calc !== false, shuffle: false, levels: true,
+    return { title: l.title, kind: l.exit ? 'exit' : 'test', unit: l.unit, minutes: l.exit ? 10 : l.shortOf ? 40 : l.mediumOf ? 55 : 75, timing: 'period', calc: l.calc !== false, shuffle: false, levels: true,
       items: l.items.filter(function (it) { return !TC.NO_TEST[inputType(l, it)]; }).map(function (it) { return { l: l.id, i: it.id }; }) };
   }
   function builtins() { return Object.keys(HW.lessons).map(function (k) { return HW.lessons[k]; }).filter(function (l) { return l.test && l.items.length && (!l.forLesson || catLesson(l.forLesson)); }).map(function (l) { return { id: 'B-' + l.id, def: builtinDef(l), updated: 0, virtual: true, builtin: l.id }; }); }
@@ -133,7 +133,7 @@
     todo.forEach(function (t) { t.def = fixDef(t); });   // shown straight away; saved one by one
     return fixing = todo.reduce(function (pr, t) { return pr.then(function () { return api('savetest', { id: t.id, def: JSON.stringify(t.def) }).catch(function () {}); }); }, Promise.resolve()).then(function () { fixing = null; return tests; });
   };
-  function shortFirst(t) { var l = t.builtin && HW.lessons[t.builtin]; return l && l.shortOf ? 0 : 1; } // the main (short) unit test before the extended one
+  function shortFirst(t) { var l = t.builtin && HW.lessons[t.builtin]; return !l ? 2 : l.shortOf ? 0 : l.mediumOf ? 1 : 2; } // the main (short) unit test, then the medium one, then the extended one
   TS.load = load;
   function previewDef(def) {
     try { localStorage.setItem('hw:tmpreview', JSON.stringify({ def: def, at: Date.now() })); } catch (e) { alert('Can’t open the preview on this browser.'); return; }

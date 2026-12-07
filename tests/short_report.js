@@ -1,4 +1,5 @@
-// Compares each unit test with its short version (def.short in js/lessons/uNtest.js → test 'uNtests').
+// Compares each unit test with its short version (def.short in js/lessons/uNtest.js → test 'uNtests'), and its medium
+// version when it has one (def.medium → 'uNtestm').
 // For every outcome: parts in the Beginning / Progressing / Mastery boxes, full → short, and a rough working time
 // (Beginning part 1.5 min, Progressing 3, Mastery 5). Flags a box the full test has but the short one dropped, a
 // Beginning or Progressing box left with one part where the full test had 3+ (a Mastery box may keep one part), and a short test far from half the time.
@@ -16,7 +17,7 @@ function tally(L) {
   L.items.forEach(function (it) { var b = HW.BOX_OF[it.level], o = it.outcome; by[o] = by[o] || [0, 0, 0]; by[o][b]++; t += MIN[b]; });
   return { by: by, min: Math.round(t), parts: L.items.length, qs: L.questions.length };
 }
-Object.keys(HW.lessons).filter(function (k) { return HW.lessons[k].test && !HW.lessons[k].exit && !HW.lessons[k].shortOf && (!only || k === only); }).sort(function (a, b) { return HW.lessons[a].unit - HW.lessons[b].unit; }).forEach(function (id) {
+Object.keys(HW.lessons).filter(function (k) { return HW.lessons[k].test && !HW.lessons[k].exit && !HW.lessons[k].shortOf && !HW.lessons[k].mediumOf && (!only || k === only); }).sort(function (a, b) { return HW.lessons[a].unit - HW.lessons[b].unit; }).forEach(function (id) {
   var F = HW.lessons[id], S = HW.lessons[id + 's'], f = tally(F);
   console.log('\n' + id + '  full: ' + f.qs + ' questions, ' + f.parts + ' parts, ~' + f.min + ' min');
   if (list) F.questions.forEach(function (q) {
@@ -33,5 +34,15 @@ Object.keys(HW.lessons).filter(function (k) { return HW.lessons[k].test && !HW.l
     console.log('   ' + o + '  B ' + a[0] + '→' + b[0] + '  P ' + a[1] + '→' + b[1] + '  M ' + a[2] + '→' + b[2] + (flag.length ? '   ⚠ ' + flag.join('; ') : ''));
   });
   var pct = s.min / f.min; if (pct < 0.38 || pct > 0.62) { problems++; console.log('   ⚠ short version is ' + Math.round(100 * pct) + '% of the full time (aim: about half)'); }
+  var M = HW.lessons[id + 'm']; if (!M) return; // a medium version (Math 15): between the short test and the full one
+  var m = tally(M);
+  console.log('  medium: ' + m.qs + ' questions, ' + m.parts + ' parts, ~' + m.min + ' min (' + Math.round(100 * m.min / f.min) + '% of the time)  keeps ' + F.medium.join(', '));
+  Object.keys(f.by).forEach(function (o) {
+    var a = f.by[o], b = m.by[o] || [0, 0, 0], c = s.by[o] || [0, 0, 0], flag = [];
+    [0, 1, 2].forEach(function (k) { if (a[k] && !b[k]) flag.push(HW.BOX_NAMES[k] + ' box dropped'); else if (b[k] < c[k]) flag.push(HW.BOX_NAMES[k] + ' box shorter than on the short test'); });
+    if (flag.length) problems++;
+    console.log('   ' + o + '  B ' + a[0] + '→' + b[0] + '  P ' + a[1] + '→' + b[1] + '  M ' + a[2] + '→' + b[2] + (flag.length ? '   ⚠ ' + flag.join('; ') : ''));
+  });
+  var pm = m.min / f.min; if (pm <= pct || pm >= 0.9) { problems++; console.log('   ⚠ medium version is ' + Math.round(100 * pm) + '% of the full time (aim: between the short test and the full one)'); }
 });
 console.log('\n' + problems + ' problem(s)');
