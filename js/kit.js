@@ -220,8 +220,11 @@
       q2.num = num; q2.fullNum = old;
       var parts = !letters ? q.parts : q.parts.filter(function (p, i) { var sub = p.sub || String.fromCharCode(97 + i); return letters.indexOf(sub) >= 0; });
       if (letters && parts.length !== letters.length) throw new Error(full.id + ': ' + word + ' entry ' + old + letters + ' names a part Q' + old + ' does not have');
-      q2.parts = parts.map(function (p) {
+      // the kept parts are relettered (a), (b)… so a question never shows (a) and (c) without a (b) (Ryan, 2026-12-07);
+      // a lone kept part shows no letter. Ids stay as they were, so results already written still match.
+      q2.parts = parts.map(function (p, i) {
         var p2 = {}; Object.keys(p).forEach(function (k) { p2[k] = p[k]; });
+        if (letters) { if (parts.length > 1) p2.sub = String.fromCharCode(97 + i); else delete p2.sub; }
         var tail = String(p.id).indexOf(old) === 0 ? String(p.id).slice(old.length) : null;
         p2.id = tail != null && !/^\d/.test(tail) ? num + tail : 's' + p.id;
         if (seen[p2.id]) throw new Error(full.id + ' ' + word + ': two parts have the id ' + p2.id); seen[p2.id] = 1;

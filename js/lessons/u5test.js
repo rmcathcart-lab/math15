@@ -549,17 +549,17 @@
   /* ================= RF5 · context intercepts (Lesson 4) ================= */
   var INT12 = {
     card: { xn: 't', yn: 'B', xT: 't (weeks)', yT: 'B ($)', pairs: [[40, 8], [50, 5], [60, 6], [80, 8], [40, 4], [60, 10], [30, 6]], s: function (q) { return q.nm + ' loads money onto a gift card and spends it at a steady rate. The graph shows the balance, ' + t('B') + ' dollars, after ' + t('t') + ' weeks.'; },
-      vint: function (q) { return 'The card started with ' + t('\\$' + q.y0) + ', before any spending.'; }, hint: function (q) { return 'After ' + t(q.x0) + ' weeks the balance is ' + t('\\$0') + ': all the money is spent.'; },
-      d1: function (q) { return q.nm + ' spends ' + t('\\$' + q.y0) + ' each week.'; }, d2: function (q) { return 'The card started with ' + t('\\$' + q.x0) + '.'; } },
+      vint: function () { return 'The amount of money on the card at the start, before any spending.'; }, hint: function () { return 'The number of weeks until all the money on the card is spent.'; },
+      d1: function (q) { return 'The amount of money ' + q.nm + ' spends each week.'; }, d2: function () { return 'The amount of money left on the card at the end.'; } },
     trip: { xn: 't', yn: 'D', xT: 't (hours)', yT: 'D (km)', pairs: [[300, 6], [240, 4], [400, 5], [360, 6], [450, 5], [320, 4]], s: function (q) { return q.nm + ' is on a road trip. The graph shows the distance still to drive, ' + t('D') + ' km, after ' + t('t') + ' hours of driving.'; },
-      vint: function (q) { return 'The whole trip is ' + t(q.y0) + ' km: the distance left before any driving.'; }, hint: function (q) { return 'After ' + t(q.x0) + ' hours no distance is left: ' + q.nm + ' has arrived.'; },
-      d1: function (q) { return q.nm + ' drives ' + t(q.y0) + ' km every hour.'; }, d2: function (q) { return 'The whole trip is ' + t(q.x0) + ' km long.'; } },
+      vint: function () { return 'The length of the whole trip: the distance left before any driving.'; }, hint: function (q) { return 'The number of hours until ' + q.nm + ' arrives (no distance left).'; },
+      d1: function (q) { return 'The distance ' + q.nm + ' drives every hour.'; }, d2: function () { return 'The distance left when the trip is over.'; } },
     candle: { xn: 't', yn: 'h', xT: 't (hours)', yT: 'h (cm)', pairs: [[20, 10], [24, 8], [30, 10], [18, 6], [16, 8], [25, 5]], s: function () { return 'A candle burns down at a steady rate. The graph shows its height, ' + t('h') + ' cm, after ' + t('t') + ' hours.'; },
-      vint: function (q) { return 'The candle is ' + t(q.y0) + ' cm tall when it is lit.'; }, hint: function (q) { return 'After ' + t(q.x0) + ' hours the candle has burned down completely.'; },
-      d1: function (q) { return 'The candle burns ' + t(q.y0) + ' cm every hour.'; }, d2: function (q) { return 'The candle is ' + t(q.x0) + ' cm tall when it is lit.'; } },
+      vint: function () { return 'The height of the candle when it is lit.'; }, hint: function () { return 'The number of hours until the candle has burned down completely.'; },
+      d1: function () { return 'How many centimetres the candle burns each hour.'; }, d2: function () { return 'The height of the candle when it has burned out.'; } },
     battery: { xn: 't', yn: 'B', xT: 't (hours)', yT: 'B (%)', pairs: [[100, 10], [80, 8], [100, 20], [90, 6], [60, 5], [100, 5]], s: function () { return 'A phone’s battery runs down at a steady rate while a game is played. The graph shows the charge, ' + t('B') + ' %, after ' + t('t') + ' hours.'; },
-      vint: function (q) { return 'The battery is at ' + t(q.y0 + '\\%') + ' when the game starts.'; }, hint: function (q) { return 'After ' + t(q.x0) + ' hours the battery is empty.'; },
-      d1: function (q) { return 'The battery loses ' + t(q.y0 + '\\%') + ' every hour.'; }, d2: function (q) { return 'The battery is at ' + t(q.x0 + '\\%') + ' when the game starts.'; } } };
+      vint: function () { return 'The battery charge when the game starts.'; }, hint: function () { return 'The number of hours until the battery is empty.'; },
+      d1: function () { return 'How much charge the battery loses each hour.'; }, d2: function () { return 'The battery charge at the end of the game.'; } } };
   function niceStep(V, lo, hi) { var c = [1, 2, 4, 5, 10, 20, 25, 40, 50, 60, 100]; for (var i = 0; i < c.length; i++) if (V % c[i] === 0 && V / c[i] >= lo && V / c[i] <= hi) return c[i]; return V / 5; }
   function int12Fig(q) {
     var c = INT12[q.kind], gx = niceStep(q.x0, 4, 10), gy = niceStep(q.y0, 4, 8), X = q.x0 + gx, Y = q.y0 + gy;
@@ -944,8 +944,9 @@
         { id: '12b', sub: 'b', outcome: 'RF5', level: 'PRG', make: function (r, q) {
           var c = INT12[q.kind], cols = r.shuffle([{ id: 'A', html: c.vint(q) }, { id: 'B', html: c.hint(q) }, { id: 'C', html: c.d1(q) }, { id: 'D', html: c.d2(q) }]);
           var why = function (id) { return { code: 'u5t-mean', hint: id === 'v' ? 'At the ' + t(c.yn) + '-intercept, ' + t(c.xn + '=0') + ': it is the value at the very start. Read its units on the vertical axis.' : 'At the ' + t(c.xn) + '-intercept, ' + t(c.yn + '=0') + ': it is when nothing is left. Read its units on the horizontal axis.' }; };
-          return gridPart('What does each intercept mean here? Choose the meaning of each one.', [{ id: 'v', html: 'The ' + t(c.yn) + '-intercept, ' + t(pT([0, q.y0])) }, { id: 'h', html: 'The ' + t(c.xn) + '-intercept, ' + t(pT([q.x0, 0])) }], cols, { v: 'A', h: 'B' }, why,
-            t(pT([0, q.y0])) + ': ' + c.vint(q) + '<br>' + t(pT([q.x0, 0])) + ': ' + c.hint(q) + '<br>The vertical intercept is the starting value; the horizontal intercept is when the quantity reaches zero.',
+          // no intercept values here (rows or choices): 12(b) sits beside 12(a), which asks for them (Ryan, 2026-12-07)
+          return gridPart('What does each intercept mean here? Choose the meaning of each one.', [{ id: 'v', html: 'The ' + t(c.yn) + '-intercept (where the graph meets the vertical axis)' }, { id: 'h', html: 'The ' + t(c.xn) + '-intercept (where the graph meets the horizontal axis)' }], cols, { v: 'A', h: 'B' }, why,
+            'The ' + t(c.yn) + '-intercept, ' + t(pT([0, q.y0])) + ': ' + c.vint(q) + '<br>The ' + t(c.xn) + '-intercept, ' + t(pT([q.x0, 0])) + ': ' + c.hint(q) + '<br>The vertical intercept is the starting value; the horizontal intercept is when the quantity reaches zero.',
             ['At the vertical intercept, ' + t(c.xn + '=0') + ' (the start). At the horizontal intercept, ' + t(c.yn + '=0') + ' (nothing left).'], 'meaning of intercepts: ' + q.kind, 'u5t-mean-one', 'u5t-mean');
         } },
         // Was "choose a graphing-calculator window" (Lesson 7). Ryan's Math 15 classes skipped Lesson 7 (most students have
