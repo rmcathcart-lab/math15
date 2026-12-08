@@ -158,3 +158,7 @@
      lessons (Unit 1 Lessons 1–2: integers, fractions and decimals; Ryan's exit-slip tags give them no outcome) */
   root.HW.NO_LEVEL = { EXT: 1, REV: 1 };
 })(window);
+
+// PowerSchool combines RF1, RF2 and RF8 into one Math 15 outcome (Ryan, 2026-12-08): the Teacher Ledger's PowerSchool tab
+// adds files that average them (teacher/reports.js). name is the assignment name's start, e.g. "RF1/RF2/RF8 HW".
+HW.PS_COMBINE = [{ name: 'RF1/RF2/RF8', outcomes: ['RF1', 'RF2', 'RF8'] }];
