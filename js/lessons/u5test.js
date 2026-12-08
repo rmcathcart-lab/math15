@@ -183,6 +183,7 @@
     var phD = o.list ? 'e.g. {1, 3, 5}' : 'e.g. -2 <= ' + dv + ' <= 5', phR = o.list ? 'e.g. {1, 3, 5}' : 'e.g. -2 <= ' + rv + ' <= 5';
     var fl = [{ label: 'Domain:', name: 'Domain', mode: 'math', keys: 'set', vars: vars, placeholder: phD }, { label: 'Range:', name: 'Range', mode: 'math', keys: 'set', vars: vars, placeholder: phR }];
     var p = P.fields(prompt, fl, [cD, cR], [D, R], 'Domain: ' + t(D) + '<br>Range: ' + t(R), sol, hints, text);
+    p.check = K.drPair(p.check, [cD, cR], D, R); // the two boxes marked together (Ryan, 2026-12-08)
     var aD = alts(D), aR = alts(R);
     p.good = aD.length && aR.length ? [[aD[0], aR[0]], [aD[1], aR[1]]] : [];
     var Dp = S.parse(D).set, Rp = S.parse(R).set, bad = [];

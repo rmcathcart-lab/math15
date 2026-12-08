@@ -287,6 +287,7 @@
         if (r.v === 'correct') continue;
         var lab = opt.labels ? opt.labels[i] : 'Box ' + (i + 1), out = { v: r.v, code: r.code, hint: (lab ? '<b>' + lab + ':</b> ' : '') + (r.hint || 'Check this one again.') };
         if (r.v === 'form' && /^(empty|blank|blank-box)$/.test(r.code || '')) { if (!firstEmpty) firstEmpty = out; }
+        else if (r.v === 'form' && /unreadable|unbalanced/.test(r.code || '')) { if (!firstWrong) firstWrong = out; } // can't be read: no credit, even beside an empty box
         else if (r.v === 'form') { if (!firstForm) firstForm = out; } else if (!firstWrong) firstWrong = out;
       }
       return firstWrong || firstEmpty || firstForm || ok();

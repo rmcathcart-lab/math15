@@ -1709,4 +1709,7 @@
     ['fac-stray-var', 'sol-sign-one'].forEach(function (k) { P.small[k] = 1; });
     ['fac-one-sign', 'fac-extra-factor', 'gcf-right-bracket', 'gcf-extra', 'u4l9-lost-zero'].forEach(function (k) { P.big[k] = 1; });
   })(HW.PARTIAL);
+  /* Math 15 Unit 5 domain and range in two boxes (js/relfn.js K.drPair, Ryan 2026-12-08): close 2/3, part 1/3, wrong 0;
+     a garbled set (braces that don't match) earns nothing (Jackson, William: Ryan's 0). */
+  (function (P) { P.small['dr-pair-close'] = 1; P.big['dr-pair-part'] = 1; })(HW.PARTIAL);
 })(window);
