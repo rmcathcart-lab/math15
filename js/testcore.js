@@ -75,7 +75,8 @@
   TC.inputType = function (lesson, it) { try { return HW.makeInstance(lesson, it, 1, 1).input.type; } catch (e) { return '?'; } };
   TC.blank = function blank(v) {
     if (v == null || v === '' || v === false) return true;
-    if (typeof v === 'string') return !v.trim() || /^\s*(\\placeholder\{\})?\s*$/.test(v);
+    // empty braces or brackets left by the math keyboard ("{ }", "{( )}") count as blank too (Ryan, 2026-12-08)
+    if (typeof v === 'string') return !v.trim() || !v.replace(/\\(left|right)\.?|\\[lr]brace|\\placeholder\{\}|\\[{}]|\\[,;:! ]|[{}()\[\]\s]/g, '');
     if (typeof v === 'number') return false;
     if (Array.isArray(v)) return v.every(blank);
     if (typeof v === 'object') { var ks = Object.keys(v); return !ks.length || ks.every(function (k) { return blank(v[k]); }); }
@@ -87,7 +88,7 @@
   /* "form" results that are really input problems (unreadable, wrong kind of answer, a word not typed, a point not drawn…):
      the checker never got to the value, so they earn no automatic credit (the teacher can still give it). Every other "form"
      result means the value is right (or only rounded/written differently) and keeps 2/3. */
-  TC.FORM_NO_CREDIT = {};
+  TC.FORM_NO_CREDIT = { 'set-unbalanced': 1 }; // braces that don't match: the set can't be read (Ryan's 0 for Jackson, William, 2026-12-08)
   'unreadable unreadable2 line-no-eq line-not-linear notnumber notint comma plus divide equals duplicate dup repeat set-repeat nochoice no-input one-input none-both letter letter-form letter-x ch-ab ch-seg-name lin-word word name-word tool-format tool-unclear yes-no u10t-yn u2t-tf-word u3t-tf-word u6t-yesno-form u6t-name-form u7t-yn u8t-kind-read u8t-pick-read u9t-word u9t-side-letters u7t-icpt-read u8t-res-eq u8t-sub-read u8t-sub-show line-unreadable eq-unreadable int-unreadable pt-unreadable u72-int-unreadable pt-read stmt-unreadable roots-format pts-format pair-format pt-form pt-not-pair pt-many pts-few pts-dup pts-repeat pts-given pts-int pts-lines sys-one line-vars u72-k-var var-same sol-letter conv-name conv-lhs conv-no-eq conv-out eq-no-equals variable use-none none-hint same-pair three-five trivial proof-1 no-radical no-index no-point range rhs time-format nr-long x-times whole sign-in-blank whole-bracket np-unplaced ss-unplaced dr-nodomain dr-norange nl-noshade two-seg seg-arrow sq-points ctx-join alt-missing arrows unfinished u8l6-list value-point int-point-not-value gf-value-not-point not-factored u72-pt-value stmt-pair stmt-arg not-pct time-duration as-power as-radical not-product ex-coef-irr ex-simplify'.split(' ').forEach(function (c) { TC.FORM_NO_CREDIT[c] = 1; });
   TC.CREDIT = { c: 1, C: 1, s: 2 / 3, T: 2 / 3, f: 2 / 3, g: 1 / 3, O: 1 / 3, w: 0, W: 0, b: 0 };
   TC.credit = function (m) { return TC.CREDIT[m] || 0; };

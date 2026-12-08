@@ -267,6 +267,47 @@
     'unbounded-discrete': 'That set has no end, so it can’t be listed — check the inequality.',
     unreadable: 'I can’t read that. Write it like ' + t('\\{x\\mid -2\\le x<5,\\ x\\in\\mathbb{R}\\}') + ', ' + t('-2\\le x<5') + ', ' + t('[-2, 5)') + ' or a list ' + t('\\{1, 3, 5\\}') + '.'
   };
+  /* Domain and range in two boxes, marked together (Math 15 Unit 5; Ryan's marks on the Unit 5 Test (medium), 2026-12-08).
+     Each box is sorted: R right · E the right end values listed, not an inequality ("{-4, 5}", "-4, 5", "(-4, 5)") · Er the
+     same in reverse order · N the right end values in an inequality that can't be read or has the wrong letter · B an
+     inequality written backwards with the right end values · O1 a real inequality with one end value wrong · H two or more
+     numbers with one right end value · L a single number · X anything else · Z empty. Then:
+       2/3: R + O1, R + E, E + E          1/3: R + anything else typed, a reversed list beside R or E, N + N, B + B, E + H
+       0:   wrong numbers (X, H, L in both boxes, or E + L)
+     Any other pair keeps the boxes' own marks, and so does a box holding the other box's values (a swap) or every value
+     from end to end listed. Only for a domain and a range that are each one closed interval. */
+  K.drPair = function (fieldsChk, boxChks, D, R) {
+    var TD = parseSet(D), TR = parseSet(R);
+    function one(T) { return T.ok && T.set.kind === 'int' && T.set.parts.length === 1 && T.set.parts[0].lc && T.set.parts[0].hc && isFinite(T.set.parts[0].lo) && isFinite(T.set.parts[0].hi) && T.set.parts[0].lo < T.set.parts[0].hi ? T.set.parts[0] : null; }
+    var ends = [one(TD), one(TR)]; if (!ends[0] || !ends[1]) return fieldsChk;
+    function nums(x) { return (String(x).replace(/\\mathbb\{[A-Z]\}/g, '').match(/-?\d+(\.\d+)?/g) || []).map(Number); }
+    function same(a, b) { return a.length === b.length && a.every(function (v, i) { return feq(v, b[i]); }); }
+    function kind(resp, chk, e, eo) {
+      if (resp == null || !String(resp).replace(/\\(left|right)\.?|\\[lr]brace|\\placeholder\{\}|[{}()\[\]\s]/g, '')) return 'Z';
+      var c = chk(resp), P = parseSet(resp);
+      if (c.v === 'correct' || (c.v === 'form' && P.ok && setEq(P.set, { kind: 'int', parts: [e] }))) return 'R';
+      var n = nums(resp), ineq = /\\(le|ge|lt|gt|leq|geq)(?![a-zA-Z])|[<>≤≥]/.test(resp), lohi = [e.lo, e.hi];
+      if (n.length >= 2 && (same(n, [eo.lo, eo.hi]) || same(n, [eo.hi, eo.lo]))) return 'SW'; // the other box's values: a swap keeps its own mark
+      if (!ineq && same(n, lohi)) return 'E';
+      if (!ineq && n.length > 2 && [e.lo, e.hi].every(function (v) { return n.some(function (x) { return feq(x, v); }); }) && n.every(function (x) { return x >= e.lo - 1e-9 && x <= e.hi + 1e-9; })) return 'EL'; // every value listed, ends included: keeps its own mark
+      if (!ineq && same(n, [e.hi, e.lo])) return 'Er';
+      if (ineq && same(n, [e.hi, e.lo])) return 'B';
+      if (ineq && P.ok && P.set.kind === 'int' && P.set.parts.length === 1) { var q = P.set.parts[0]; if (same([q.lo, q.hi], lohi)) return 'S'; if (q.lo < q.hi && (feq(q.lo, e.lo) !== feq(q.hi, e.hi))) return 'O1'; }
+      if (ineq && same(n, lohi)) return 'N';
+      if (n.length === 1) return 'L';
+      if (n.length >= 2 && n.some(function (v) { return feq(v, e.lo) || feq(v, e.hi); })) return 'H';
+      return 'X';
+    }
+    var T2 = { 'R O1': 's', 'R E': 's', 'E E': 's', 'R Er': 'g', 'E Er': 'g', 'Er Er': 'g', 'R X': 'g', 'R N': 'g', 'R B': 'g', 'R H': 'g', 'R L': 'g', 'N N': 'g', 'B B': 'g', 'E H': 'g',
+      'E L': 'w', 'L L': 'w', 'X X': 'w', 'H H': 'w', 'H X': 'w', 'L X': 'w', 'H L': 'w' };
+    var CODE = { s: 'dr-pair-close', g: 'dr-pair-part', w: 'dr-pair-wrong' };
+    return function (resp) {
+      resp = resp || []; var r = fieldsChk(resp); if (r.v === 'correct') return r;
+      var k = [kind(resp[0], boxChks[0], ends[0], ends[1]), kind(resp[1], boxChks[1], ends[1], ends[0])], m = T2[k.join(' ')] || T2[k[1] + ' ' + k[0]];
+      if (!m) return r;
+      return wrong(CODE[m], r.hint || (m === 'w' ? 'Check your values: read where the ' + 'graph or situation starts and stops.' : 'Part of this is right — check ' + (k[0] === 'R' ? 'the range' : k[1] === 'R' ? 'the domain' : 'how each one is written') + '.'));
+    };
+  };
   K.set = function (targetTex, opt) {
     opt = opt || {};
     var tp = parseSet(targetTex); if (!tp.ok) throw new Error('bad set target ' + targetTex + ' (' + tp.why + ')');
@@ -291,7 +332,9 @@
       if (A.kind === 'int' && B.kind === 'list') return wrong('set-discrete', 'Here there are only separate values (points, not a solid line), so <b>list</b> them in braces, e.g. ' + t('\\{1, 3, 5\\}') + '.');
       // a list for an interval: the "list instead of an inequality" mistake (partial credit) only when the values belong to the
       // interval (e.g. its endpoints); a value outside it is simply wrong (Ryan, 2026-12-08: "8" for 0 ≤ h ≤ 3)
-      if (A.kind === 'list' && B.kind === 'int' && !A.vals.every(function (x) { return B.parts.some(function (p) { return (x > p.lo || (p.lc && feq(x, p.lo)) || feq(x, p.lo)) && (x < p.hi || feq(x, p.hi)); }); })) return wrong('set-values', 'Check your values: ' + (A.vals.length === 1 ? 'that value isn’t' : 'some of those values aren’t') + ' in the set.');
+      // (Ryan, 2026-12-08, from his Unit 5 marks: Oliver "3" and "2", Davanni "40" and "200" earned nothing) — and only when
+      // the list holds both end values of the interval
+      if (A.kind === 'list' && B.kind === 'int' && !(A.vals.every(function (x) { return B.parts.some(function (p) { return (x > p.lo || (p.lc && feq(x, p.lo)) || feq(x, p.lo)) && (x < p.hi || feq(x, p.hi)); }); }) && B.parts.every(function (p) { return [p.lo, p.hi].every(function (e) { return !isFinite(e) || A.vals.some(function (x) { return feq(x, e); }); }); }))) return wrong('set-values', 'Check your values: ' + (A.vals.length === 1 ? 'that value isn’t' : 'some of those values aren’t') + ' in the set.');
       if (A.kind === 'list' && B.kind === 'int') return wrong('set-continuous', 'Here every value in between is included too (a solid line or curve), so use an inequality or interval, not a list.');
       if (A.kind === 'list') {
         var miss = B.vals.filter(function (x) { return !A.vals.some(function (y) { return feq(x, y); }); }), extra = A.vals.filter(function (x) { return !B.vals.some(function (y) { return feq(x, y); }); });
@@ -394,7 +437,7 @@
     return K.P.math(prompt, K.pairs(pairs, opt), keyTex, sol, hints, text, { keys: 'pairs', placeholder: 'e.g. {(1, 4), (2, 7)}' });
   };
   HW.addCodes({
-    'set-endpoint': 'Endpoint included/excluded wrong', 'set-swap': 'Gave the range for the domain (or reverse)', 'set-discrete': 'Used an interval for separate points', 'set-continuous': 'Listed values for a continuous set',
+    'dr-pair-close': 'Domain and range nearly right (one end value off, or end values listed)', 'dr-pair-part': 'Domain or range right, or the right end values badly written', 'dr-pair-wrong': 'Domain and range values wrong',     'set-endpoint': 'Endpoint included/excluded wrong', 'set-swap': 'Gave the range for the domain (or reverse)', 'set-discrete': 'Used an interval for separate points', 'set-continuous': 'Listed values for a continuous set',
     'set-missing': 'Left values out of the set', 'set-extra': 'Extra values in the set', 'set-values': 'Wrong set', 'set-arrow': 'Misread an arrow / end point', 'set-tag': 'Set notation without x ∈ R', 'set-letter': 'Wrong variable letter', 'set-form': 'Not in the requested notation',
     'sol-missing': 'Missed a solution', 'sol-extra': 'Extra solution', 'sol-sign': 'Solutions with the wrong sign', 'pairs-flip': 'Ordered pairs backwards', 'pairs-missing': 'Missing ordered pairs', pairs: 'Wrong ordered pairs'
   });

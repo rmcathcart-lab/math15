@@ -211,6 +211,7 @@
     var vars = [dv, rv].filter(function (v, i, a) { return a.indexOf(v) === i; });
     var fl = [{ label: 'Domain:', name: 'Domain', mode: 'math', keys: 'set', vars: vars, wide: true, placeholder: o.phD || PH(dv, Dp.kind === 'list') }, { label: 'Range:', name: 'Range', mode: 'math', keys: 'set', vars: vars, wide: true, placeholder: o.phR || PH(rv, Rp.kind === 'list') }];
     var p = B.fields(prompt, fl, [cD, cR], [D, R], 'Domain: ' + t(D) + '<br>Range: ' + t(R), sol, hints, text);
+    p.check = HW.kit.drPair(p.check, [cD, cR], D, R); // the two boxes marked together, as on the Unit 5 test (Ryan, 2026-12-08)
     var bad = [];
     if (sw) bad.push([R, D]);
     (o.dW || []).forEach(function (w) { var q = S.parse(w.is); if (q.ok && !S.eq(q.set, Dp)) bad.push([w.is, R]); });
