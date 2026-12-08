@@ -285,7 +285,7 @@
       if (resp == null || !String(resp).replace(/\\(left|right)\.?|\\[lr]brace|\\placeholder\{\}|[{}()\[\]\s]/g, '')) return 'Z';
       var c = chk(resp), P = parseSet(resp);
       if (c.v === 'correct' || (c.v === 'form' && P.ok && setEq(P.set, { kind: 'int', parts: [e] }))) return 'R';
-      var n = nums(resp), ineq = /\\[lg]e|\\[lg]t|[<>≤≥]/.test(resp), lohi = [e.lo, e.hi];
+      var n = nums(resp), ineq = /\\(le|ge|lt|gt|leq|geq)(?![a-zA-Z])|[<>≤≥]/.test(resp), lohi = [e.lo, e.hi];
       if (!ineq && same(n, lohi)) return 'E';
       if (!ineq && same(n, [e.hi, e.lo])) return 'Er';
       if (ineq && same(n, [e.hi, e.lo])) return 'B';
@@ -302,7 +302,6 @@
       resp = resp || []; var r = fieldsChk(resp); if (r.v === 'correct') return r;
       var k = [kind(resp[0], boxChks[0], ends[0]), kind(resp[1], boxChks[1], ends[1])], m = T2[k.join(' ')] || T2[k[1] + ' ' + k[0]];
       if (!m) return r;
-      if (m === 'w' && r.v === 'wrong') return r; // already no credit: keep its own hint
       return wrong(CODE[m], r.hint || (m === 'w' ? 'Check your values: read where the ' + 'graph or situation starts and stops.' : 'Part of this is right — check ' + (k[0] === 'R' ? 'the range' : k[1] === 'R' ? 'the domain' : 'how each one is written') + '.'));
     };
   };
