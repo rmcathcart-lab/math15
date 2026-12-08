@@ -644,9 +644,9 @@
     var outs = []; items.forEach(function (x) { if (outs.indexOf(x.it.outcome) < 0) outs.push(x.it.outcome); });
     var t = el('table', 'tbl tt-res');
     /* sorting (click a heading; again to flip): name and status A→Z first, numbers highest first; students who didn't
-       write stay at the bottom unless sorting by name. The first 3 + outcome columns stay put when scrolling sideways. */
-    var SK = TS.resSort && TS.resSort.sid === s.id ? TS.resSort : { sid: s.id, k: 'name', d: 1 }, nStick = 3 + outs.length;
-    function th(k, cls, inner, c, title) { var on = SK.k === k; return '<th class="sortable' + (cls ? ' ' + cls : '') + (c != null ? ' tt-stk' + (c === nStick - 1 ? ' tt-stk-last' : '') : '') + (on ? ' is-sorted' : '') + '" data-s="' + esc(k) + '"' + (c != null ? ' data-c="' + c + '"' : '') + (title ? ' title="' + title + '"' : '') + '>' + inner.replace(/(<div class="th-sub">|$)/, (on ? '<span class="sarrow">' + (SK.d > 0 ? '▲' : '▼') + '</span>' : '') + '$1') + '</th>'; }
+       write stay at the bottom unless sorting by name. stick() decides which of the first 3 + outcome columns stay put. */
+    var SK = TS.resSort && TS.resSort.sid === s.id ? TS.resSort : { sid: s.id, k: 'name', d: 1 };
+    function th(k, cls, inner, c, title) { var on = SK.k === k; return '<th class="sortable' + (cls ? ' ' + cls : '') + (c != null ? ' tt-stk' : '') + (on ? ' is-sorted' : '') + '" data-s="' + esc(k) + '"' + (c != null ? ' data-c="' + c + '"' : '') + (title ? ' title="' + title + '"' : '') + '>' + inner.replace(/(<div class="th-sub">|$)/, (on ? '<span class="sarrow">' + (SK.d > 0 ? '▲' : '▼') + '</span>' : '') + '$1') + '</th>'; }
     var h = '<thead><tr>' + th('name', '', 'Student', 0) + th('status', '', 'Status', 1) + (R.isTest ? th('unit', '', 'Unit grade', 2) + outs.map(function (o, k) { return th('o:' + o, 'tt-oh', esc(o) + '<div class="th-sub">B · P · M boxes</div>', 3 + k); }).join('')
       : th('unit', '', 'Score', 2) + outs.map(function (o, k) { return th('o:' + o, '', esc(o) + '<div class="th-sub">highest right</div>', 3 + k); }).join(''));
     items.forEach(function (x, i) { h += th('q:' + i, 'tt-qh', esc(R.labels[x.key] || '') + '<div class="th-sub">' + x.it.level + '</div>', null, esc(partLabel(x)) + ' · ' + esc(x.it.outcome) + ' ' + x.it.level); });
@@ -679,7 +679,7 @@
       else html += '<td class="tt-stk" data-c="2"><b>' + r.sum.score + '</b> / ' + r.sum.total + ' <span class="muted small">' + Math.round(100 * r.sum.score / Math.max(1, r.sum.total)) + '%</span></td>';
       tr.innerHTML = html;
       outs.forEach(function (o, k) {
-        var td = el('td', 'tt-ocell tt-stk' + (3 + k === nStick - 1 ? ' tt-stk-last' : '')); td.dataset.c = 3 + k;
+        var td = el('td', 'tt-ocell tt-stk'); td.dataset.c = 3 + k;
         if (!R.isTest) { var lv = r.sum.levels[o], nt = r.sum.notes && r.sum.notes[o]; td.innerHTML = (lv ? '<span class="lvl lvl-' + lv + '">' + LVN[lv] + '</span>' : '<span class="muted small">—</span>') + (nt ? ' <span class="tt-flag" title="' + esc(nt) + '">⚑ Check</span>' : ''); tr.appendChild(td); return; }
         var g = r.g.outcomes.filter(function (x) { return x.outcome === o; })[0], bx = g.boxes;
         td.innerHTML = '<div class="tt-oline"><span class="lvl lvl-' + g.ind + '">' + indName(g.ind) + '</span> <b>' + g.pct + '</b>' + (g.note && !g.set ? ' <span class="tt-flag" title="' + esc(g.note) + '">⚑ Check</span>' : '') + (g.set ? ' <span class="tag" title="You set this. The rule says ' + g.auto + ' ' + g.autoPct + '">set</span>' : '') + '</div>' +
@@ -700,9 +700,15 @@
       });
       tb.appendChild(tr);
     });
-    var fr = el('tr', 'tt-foot'); fr.innerHTML = '<td colspan="' + (3 + outs.length) + '" class="small muted tt-stk tt-stk-last" data-c="0">Average credit (of ' + wrote + ' who wrote)</td>' + items.map(function (x, i) { return '<td class="small">' + (wrote ? Math.round(100 * credit[i] / wrote) + '%' : '—') + '</td>'; }).join('');
+    var fr = el('tr', 'tt-foot'); fr.innerHTML = '<td class="small muted tt-stk" data-c="0">Average credit<br>(of ' + wrote + ' who wrote)</td>' + [1, 2].concat(outs.map(function (o, k) { return 3 + k; })).map(function (c) { return '<td class="tt-stk" data-c="' + c + '"></td>'; }).join('') + items.map(function (x, i) { return '<td class="small">' + (wrote ? Math.round(100 * credit[i] / wrote) + '%' : '—') + '</td>'; }).join('');
     tb.appendChild(fr);
-    t.appendChild(tb); var w = el('div', 'tbl-wrap tt-res-wrap'); w.appendChild(t); body.appendChild(w);
+    t.appendChild(tb);
+    if (outs.length) { // keep the outcome columns in view? (Ryan, 2026-12-08: with 5 outcomes they filled the screen and hid the questions)
+      var pin = el('label', 'small muted tt-pin'); pin.innerHTML = '<input type="checkbox"> Keep the outcome columns in view while scrolling to the questions';
+      pin.firstChild.addEventListener('change', function () { try { localStorage.setItem('hw:ttpinouts', pin.firstChild.checked ? '1' : '0'); } catch (e) {} stick(t); });
+      body.appendChild(pin);
+    }
+    var w = el('div', 'tbl-wrap tt-res-wrap'); w.appendChild(t); body.appendChild(w);
     t.querySelectorAll('th.sortable').forEach(function (h) {
       h.tabIndex = 0;
       function go() { var k = h.dataset.s; TS.resSort = { sid: s.id, k: k, d: SK.k === k ? -SK.d : (k === 'name' || k === 'status' ? 1 : -1) }; var x = w.scrollLeft; rerender(); var w2 = document.querySelector('.tt-res-wrap'); if (w2) w2.scrollLeft = x; }
@@ -714,13 +720,25 @@
       : '✓ right · ⅔ / ⅓ partly right · ✗ wrong · – blank. Exit slips: the score counts right answers, and each outcome shows the hardest level answered correctly. Click a mark to see the answer and change it.'));
     R.order = names.filter(function (n) { return byName[n]; }).map(function (n) { return byName[n]; }); // students who wrote, in table order (for the pop-up's arrows)
   }
-  /* the frozen columns: each one's left edge is the width of the columns before it (measured from the header) */
+  /* the frozen columns. The student's name and unit grade always stay put. The status and outcome columns stay put too when
+     they leave the questions at least ~40% of the width; otherwise (e.g. a test with 5 outcomes) they scroll with the questions so the
+     questions can be seen (Ryan, 2026-12-08). The checkbox above the table overrides that, remembered on this device
+     ('hw:ttpinouts' '1'/'0'). Each frozen column's left edge is the total width of the frozen columns before it. */
   function stick(t) {
     if (!t || !t.isConnected) return;
-    var cells = t.querySelectorAll('.tt-stk'), x0, lefts = [];
-    cells.forEach(function (c) { c.style.left = ''; }); x0 = t.getBoundingClientRect().left;
-    t.querySelectorAll('thead th.tt-stk').forEach(function (h) { lefts[Number(h.dataset.c)] = Math.round(h.getBoundingClientRect().left - x0); });
-    cells.forEach(function (c) { var v = lefts[Number(c.dataset.c)]; if (v != null) c.style.left = v + 'px'; });
+    var cells = t.querySelectorAll('.tt-stk'), hs = [], wrap = t.parentNode, box = document.querySelector('.tt-pin input');
+    cells.forEach(function (c) { c.style.left = ''; c.classList.remove('tt-free', 'tt-stk-last'); });
+    t.querySelectorAll('thead th.tt-stk').forEach(function (h) { hs[Number(h.dataset.c)] = h.getBoundingClientRect().width; });
+    var all = 0; hs.forEach(function (v) { all += v || 0; });
+    var saved = null; try { saved = localStorage.getItem('hw:ttpinouts'); } catch (e) {}
+    var pinAll = saved === '1' ? true : saved === '0' ? false : all <= 0.62 * (wrap ? wrap.clientWidth : 1e9);
+    if (box) box.checked = pinAll;
+    var lefts = [], x = 0, last = 0;
+    hs.forEach(function (v, c) { if (v == null) return; if (pinAll || c === 0 || c === 2) { lefts[c] = Math.round(x); x += v; last = c; } });
+    cells.forEach(function (c) {
+      var k = Number(c.dataset.c), v = lefts[k];
+      if (v == null) c.classList.add('tt-free'); else { c.style.left = v + 'px'; if (k === last) c.classList.add('tt-stk-last'); }
+    });
   }
   root.addEventListener('resize', function () { stick(document.querySelector('.tt-res')); });
   /* one student's answer to one question, in a pop-up: the question with their numbers, their answer as they wrote it

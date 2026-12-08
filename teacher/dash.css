@@ -707,6 +707,8 @@ body.dash .topbar .top-upd.is-saved { display: inline; color: #9a6700; font-weig
 .tbl.tt-res thead th.tt-stk { z-index: 3; background: #faf9f6; }
 .tbl.tt-res .tt-stk-last { box-shadow: 6px 0 8px -6px rgba(40, 32, 20, .22); }
 .tbl.tt-res tr.tt-foot td.tt-stk { background: #fff; }
+.tbl.tt-res .tt-stk.tt-free { position: static; box-shadow: none; }
+.tt-pin { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; cursor: pointer; width: fit-content; }
 .tbl.tt-res tbody tr:hover td { background: #f1ede4; }
 .tbl.tt-res tbody tr:hover td.tt-m.m-c, .tbl.tt-res tbody tr:hover td.tt-m.m-C { background: #cdebd8; }
 .tbl.tt-res tbody tr:hover td.tt-m.m-w, .tbl.tt-res tbody tr:hover td.tt-m.m-W { background: #f7d2cd; }

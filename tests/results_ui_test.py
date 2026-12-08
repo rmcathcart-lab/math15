@@ -54,7 +54,17 @@ async def main():
         await tp.wait_for_timeout(100)
         x1 = await tp.evaluate("(() => { const r = document.querySelector('.tt-res tbody tr').cells; return [...r].slice(0, 4).map(c => Math.round(c.getBoundingClientRect().left)); })()")
         q1 = await tp.evaluate("(() => { const c = document.querySelector('.tt-res tbody tr .tt-m'); return Math.round(c.getBoundingClientRect().left); })()")
-        print('scroll', sw, 'frozen before', x0, 'after', x1, 'first mark at', q1); assert sw[2] > 0 and x0 == x1
+        nout = await tp.evaluate("document.querySelectorAll('.tt-res thead th.tt-oh').length")
+        pinned = await tp.evaluate("document.querySelector('.tt-pin input').checked")
+        print('scroll', sw, 'frozen before', x0, 'after', x1, 'first mark at', q1, 'outcomes', nout, 'pinned', pinned)
+        assert sw[2] > 0 and x0[0] == x1[0] and x1[2] > x1[0]  # the name and the unit grade always stay put
+        assert (x0 == x1) == pinned, 'status/outcomes should stay put exactly when pinned'
+        # the checkbox overrides the automatic choice, and is remembered
+        await tp.click('.tt-pin input'); await tp.wait_for_timeout(100)
+        x2 = await tp.evaluate("(() => { const r = document.querySelector('.tt-res tbody tr').cells; return [...r].slice(0, 4).map(c => Math.round(c.getBoundingClientRect().left)); })()")
+        print('after the checkbox:', x2); assert (x2 == x0) == (not pinned)
+        await tp.click('.tt-pin input'); await tp.wait_for_timeout(100)
+        kept = await tp.evaluate("localStorage.getItem('hw:ttpinouts')"); print('remembered:', kept); assert kept == ('1' if pinned else '0')
         await tp.screenshot(path='/tmp/rui_t_scrolled.png')
         # hover: marks keep (deepen) their colour
         cell = '.tt-res tbody tr:has-text("Ben Lee") .tt-m.m-C, .tt-res tbody tr:has-text("Ben Lee") .tt-m.m-c'
