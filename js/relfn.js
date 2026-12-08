@@ -274,19 +274,22 @@
      numbers with one right end value · L a single number · X anything else · Z empty. Then:
        2/3: R + O1, R + E, E + E          1/3: R + anything else typed, a reversed list beside R or E, N + N, B + B, E + H
        0:   wrong numbers (X, H, L in both boxes, or E + L)
-     Any other pair keeps the boxes' own marks. Only for a domain and a range that are each one closed interval. */
+     Any other pair keeps the boxes' own marks, and so does a box holding the other box's values (a swap) or every value
+     from end to end listed. Only for a domain and a range that are each one closed interval. */
   K.drPair = function (fieldsChk, boxChks, D, R) {
     var TD = parseSet(D), TR = parseSet(R);
     function one(T) { return T.ok && T.set.kind === 'int' && T.set.parts.length === 1 && T.set.parts[0].lc && T.set.parts[0].hc && isFinite(T.set.parts[0].lo) && isFinite(T.set.parts[0].hi) && T.set.parts[0].lo < T.set.parts[0].hi ? T.set.parts[0] : null; }
     var ends = [one(TD), one(TR)]; if (!ends[0] || !ends[1]) return fieldsChk;
     function nums(x) { return (String(x).replace(/\\mathbb\{[A-Z]\}/g, '').match(/-?\d+(\.\d+)?/g) || []).map(Number); }
     function same(a, b) { return a.length === b.length && a.every(function (v, i) { return feq(v, b[i]); }); }
-    function kind(resp, chk, e) {
+    function kind(resp, chk, e, eo) {
       if (resp == null || !String(resp).replace(/\\(left|right)\.?|\\[lr]brace|\\placeholder\{\}|[{}()\[\]\s]/g, '')) return 'Z';
       var c = chk(resp), P = parseSet(resp);
       if (c.v === 'correct' || (c.v === 'form' && P.ok && setEq(P.set, { kind: 'int', parts: [e] }))) return 'R';
       var n = nums(resp), ineq = /\\(le|ge|lt|gt|leq|geq)(?![a-zA-Z])|[<>≤≥]/.test(resp), lohi = [e.lo, e.hi];
+      if (n.length >= 2 && (same(n, [eo.lo, eo.hi]) || same(n, [eo.hi, eo.lo]))) return 'SW'; // the other box's values: a swap keeps its own mark
       if (!ineq && same(n, lohi)) return 'E';
+      if (!ineq && n.length > 2 && [e.lo, e.hi].every(function (v) { return n.some(function (x) { return feq(x, v); }); }) && n.every(function (x) { return x >= e.lo - 1e-9 && x <= e.hi + 1e-9; })) return 'EL'; // every value listed, ends included: keeps its own mark
       if (!ineq && same(n, [e.hi, e.lo])) return 'Er';
       if (ineq && same(n, [e.hi, e.lo])) return 'B';
       if (ineq && P.ok && P.set.kind === 'int' && P.set.parts.length === 1) { var q = P.set.parts[0]; if (same([q.lo, q.hi], lohi)) return 'S'; if (q.lo < q.hi && (feq(q.lo, e.lo) !== feq(q.hi, e.hi))) return 'O1'; }
@@ -300,7 +303,7 @@
     var CODE = { s: 'dr-pair-close', g: 'dr-pair-part', w: 'dr-pair-wrong' };
     return function (resp) {
       resp = resp || []; var r = fieldsChk(resp); if (r.v === 'correct') return r;
-      var k = [kind(resp[0], boxChks[0], ends[0]), kind(resp[1], boxChks[1], ends[1])], m = T2[k.join(' ')] || T2[k[1] + ' ' + k[0]];
+      var k = [kind(resp[0], boxChks[0], ends[0], ends[1]), kind(resp[1], boxChks[1], ends[1], ends[0])], m = T2[k.join(' ')] || T2[k[1] + ' ' + k[0]];
       if (!m) return r;
       return wrong(CODE[m], r.hint || (m === 'w' ? 'Check your values: read where the ' + 'graph or situation starts and stops.' : 'Part of this is right — check ' + (k[0] === 'R' ? 'the range' : k[1] === 'R' ? 'the domain' : 'how each one is written') + '.'));
     };
