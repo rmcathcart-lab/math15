@@ -35,6 +35,28 @@ eq('parse/pack round trip', TC.packMarks(TC.parseMarks(packed).m, TC.parseMarks(
 var d2 = { kind: 'test', items: [{ l: 'u1l2', i: '1a' }, { l: 'u1l2', i: '1b' }] }, i2 = TC.items(d2);
 console.log('levels of the two parts:', i2.map(function (x) { return x.it.level; }).join(' '));
 var g2 = TC.outcomeGrades(d2, 'cc'); eq('only lower boxes: capped', ['PRG', 'EMG', 'BEG', 'LIM', 'NM'].indexOf(g2.outcomes[0].ind) >= 0, true);
+// an outcome with no Mastery questions (Math 15 Unit 5 Test (medium): RF4, RF5) doesn't pull the unit grade down; its
+// indicator stays capped (Ryan, 2026-12-08). Box scores of four students from his results grid.
+fs.readdirSync(path.join(root, 'js/lessons')).filter(function (f) { return /^u5/.test(f); }).sort().forEach(function (f) { vm.runInContext(fs.readFileSync(path.join(root, 'js/lessons', f), 'utf8'), ctx); });
+if (ctx.HW.lessons.u5testm) {
+  var d5 = { kind: 'test', unit: 5, items: ctx.HW.lessons.u5testm.items.map(function (it) { return { l: 'u5testm', i: it.id }; }) }, i5 = TC.items(d5);
+  var byBox = function (want) { // want: { RF2: [B, P, M], … } points earned per box → a marks string
+    var left = {}; Object.keys(want).forEach(function (o) { left[o] = want[o].slice(); });
+    return i5.map(function (x) { var k = 'BPM'.indexOf(TC.BOX[x.it.level]), r = left[x.it.outcome][k], c = r >= 1 - 1e-9 ? 'c' : r >= 2 / 3 - 1e-9 ? 's' : r >= 1 / 3 - 1e-9 ? 'g' : 'w'; left[x.it.outcome][k] -= TC.credit(c); return c; }).join('');
+  };
+  [['Davanni', { RF2: [2, 2, 5 / 3], RF1: [3, 8 / 3, 2], RF4: [2, 4 / 3, 0], RF5: [2, 2, 0], RF8: [2, 8 / 3, 1] }, 74, 78, ['EMG 62 → EMG 62', 'EMG 60 → ADV 80']],
+   ['Milad', { RF2: [2, 3, 1], RF1: [3, 3, 2], RF4: [2, 2 / 3, 0], RF5: [3, 2, 0], RF8: [3, 3, 1] }, 73, 80, ['BEG 52 → BEG 52', 'PRG 65 → MAS 100']],
+   ['Baljovan', { RF2: [2, 2, 1], RF1: [3, 3, 2], RF4: [2, 2, 0], RF5: [5 / 3, 2, 0], RF8: [3, 1, 1] }, 71, 82, ['PRG 65 → MAS 100', 'EMG 60 → ADV 80']],
+   ['Kesler', { RF2: [2, 3, 0], RF1: [3, 2, 2], RF4: [2, 2, 0], RF5: [3, 5 / 3, 0], RF8: [3, 8 / 3, 4 / 3] }, 71, 83, ['PRG 65 → MAS 100', 'PRG 65 → MAS 90']]].forEach(function (r) {
+    var g = TC.outcomeGrades(d5, byBox(r[1])), old = Math.round(g.outcomes.reduce(function (a, x) { return a + x.pct; }, 0) / g.outcomes.length);
+    eq(r[0] + ': unit grade before → now', [old, g.unit], [r[2], r[3]]);
+    eq(r[0] + ': RF4, RF5 indicator → counted in the unit grade', g.outcomes.filter(function (x) { return x.outcome === 'RF4' || x.outcome === 'RF5'; }).map(function (x) { return x.ind + ' ' + x.pct + ' → ' + (x.liftedTo || x.ind) + ' ' + x.unitPct; }), r[4]);
+    eq(r[0] + ': outcomes with Mastery questions unchanged', g.outcomes.filter(function (x) { return x.boxes.M.total; }).every(function (x) { return x.unitPct === x.pct; }), true);
+  });
+  var setLow = TC.outcomeGrades(d5, TC.packMarks(byBox({ RF2: [2, 3, 2], RF1: [3, 3, 2], RF4: [2, 2, 0], RF5: [3, 2, 0], RF8: [3, 3, 2] }), { RF4: 'EMG' }));
+  eq('a teacher-set indicator on a capped outcome counts as set', setLow.outcomes.filter(function (x) { return x.outcome === 'RF4'; }).map(function (x) { return [x.ind, x.unitPct]; })[0], ['EMG', 60]);
+  eq('exit slips are unchanged', TC.outcomeGrades(d5, byBox({ RF2: [2, 3, 2], RF1: [3, 3, 2], RF4: [2, 2, 0], RF5: [3, 2, 0], RF8: [3, 3, 2] }), { exit: true }).outcomes.every(function (x) { return x.unitPct === x.pct; }), true);
+}
 // partial credit letters from recognized codes
 var P = ctx.HW.PARTIAL || { small: {}, big: {} };
 console.log('partial.js codes: small ' + Object.keys(P.small || {}).length + ', big ' + Object.keys(P.big || {}).length);
