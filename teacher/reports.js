@@ -186,12 +186,32 @@
       });
       add('exits|' + o, 'exit', o + ' Exit slips', sc, slips.length + ' exit slip' + (slips.length === 1 ? '' : 's') + ': ' + slips.map(function (ex) { return ex.R.session.title; }).join(', '));
     });
+    // combined outcomes (HW.PS_COMBINE, set per course in js/catalog.js): PowerSchool has one outcome for several of ours, so
+    // one file is the average of them, as percents (a practice level counts at its band middle). Ryan, 2026-12-08, Math 15:
+    // PowerSchool combines RF1, RF2 and RF8. A student's average is over the outcomes they have a score on.
+    function combo(C, per) { // per(name, outcome) -> percent or null
+      var sc = {}; names.forEach(function (n) {
+        var ps = C.outcomes.map(function (o) { return per(n, o); }).filter(function (v) { return v != null; });
+        if (ps.length) { var avg = ps.reduce(function (a, v) { return a + v; }, 0) / ps.length; sc[n] = { ind: indOf(avg), pct: Math.round(avg) }; }
+        else if (h.blankNM) sc[n] = { ind: 'NM' };
+      });
+      return sc;
+    }
+    (HW.PS_COMBINE || []).forEach(function (C) {
+      if (!C.outcomes.some(function (o) { return B.practiced[o]; })) return;
+      add('hwc|' + C.name, 'hw', C.name + ' HW', combo(C, function (n, o) { var lv = B.E[n].prac[o]; return lv ? TC.midPct(lv) : null; }), 'Average of ' + C.outcomes.join(', ') + ' (practice levels as percents)');
+    });
     B.tests.forEach(function (T) {
       var title = T.sessions[0].session.title && /unit\s*\d+/i.test(T.sessions[0].session.title) ? T.sessions[0].session.title.replace(/\s*\(.*\)\s*$/, '') : 'Unit ' + T.unit + ' Test';
       var retests = T.sessions.filter(function (R) { return R.session.student; }).length, note = T.sessions.length + ' sitting' + (T.sessions.length === 1 ? '' : 's') + (retests ? ' (' + retests + ' retest' + (retests === 1 ? '' : 's') + ')' : '') + ' · best counts';
       T.outs.forEach(function (o) {
         var sc = {}; Object.keys(T.best).forEach(function (n) { var b = T.best[n][o]; if (b) sc[n] = { ind: b.ind, pct: b.pct }; });
         add('test|' + T.unit + '|' + o, 'test', o + ' ' + title, sc, note);
+      });
+      (HW.PS_COMBINE || []).forEach(function (C) {
+        var have = C.outcomes.filter(function (o) { return T.outs.indexOf(o) >= 0; }); if (!have.length) return;
+        var sc = {}; Object.keys(T.best).forEach(function (n) { var ps = have.map(function (o) { var b = T.best[n][o]; return b ? b.pct : null; }).filter(function (v) { return v != null; }); if (ps.length) { var avg = ps.reduce(function (a, v) { return a + v; }, 0) / ps.length; sc[n] = { ind: indOf(avg), pct: Math.round(avg) }; } });
+        add('testc|' + T.unit + '|' + C.name, 'test', C.name + ' ' + title, sc, 'Average of ' + have.join(', ') + ' on this test · ' + note);
       });
       var su = {}; Object.keys(T.unitBest).forEach(function (n) { su[n] = { ind: indOf(T.unitBest[n]), pct: T.unitBest[n] }; });
       add('unit|' + T.unit, 'test', title, su, 'Unit grade · ' + note);
