@@ -270,9 +270,11 @@
   /* Domain and range in two boxes, marked together (Math 15 Unit 5; Ryan's marks on the Unit 5 Test (medium), 2026-12-08).
      Each box is sorted: R right · E the right end values listed, not an inequality ("{-4, 5}", "-4, 5", "(-4, 5)") · Er the
      same in reverse order · N the right end values in an inequality that can't be read or has the wrong letter · B an
-     inequality written backwards with the right end values · O1 a real inequality with one end value wrong · H two or more
+     inequality written backwards with the right end values (Nr: N with the right letter, only the "∈ R" part slipping —
+     Ryan, 2026-12-09, Baljovan Q10 2/3; R + Nr and Nr + Nr earn 2/3) · O1 a real inequality with one end value wrong · H two or more
      numbers with one right end value · L a single number · X anything else · Z empty. Then:
-       2/3: R + O1, R + E, E + E          1/3: R + anything else typed, a reversed list beside R or E, N + N, B + B, E + H
+       2/3: R + O1, R + E, E + E          1/3: S (right numbers, an end included/excluded wrong) + a wrong box (Ryan's "one box right" rule, 2026-12-09)
+       1/3: R + anything else typed, a reversed list beside R or E, N + N, B + B, E + H
        0:   wrong numbers (X, H, L in both boxes, or E + L)
      Any other pair keeps the boxes' own marks, and so does a box holding the other box's values (a swap) or every value
      from end to end listed. Only for a domain and a range that are each one closed interval. */
@@ -280,6 +282,7 @@
     var TD = parseSet(D), TR = parseSet(R);
     function one(T) { return T.ok && T.set.kind === 'int' && T.set.parts.length === 1 && T.set.parts[0].lc && T.set.parts[0].hc && isFinite(T.set.parts[0].lo) && isFinite(T.set.parts[0].hi) && T.set.parts[0].lo < T.set.parts[0].hi ? T.set.parts[0] : null; }
     var ends = [one(TD), one(TR)]; if (!ends[0] || !ends[1]) return fieldsChk;
+    ends[0].v = TD.v || 'x'; ends[1].v = TR.v || 'y';
     function nums(x) { return (String(x).replace(/\\mathbb\{[A-Z]\}/g, '').match(/-?\d+(\.\d+)?/g) || []).map(Number); }
     function same(a, b) { return a.length === b.length && a.every(function (v, i) { return feq(v, b[i]); }); }
     function kind(resp, chk, e, eo) {
@@ -293,12 +296,12 @@
       if (!ineq && same(n, [e.hi, e.lo])) return 'Er';
       if (ineq && same(n, [e.hi, e.lo])) return 'B';
       if (ineq && P.ok && P.set.kind === 'int' && P.set.parts.length === 1) { var q = P.set.parts[0]; if (same([q.lo, q.hi], lohi)) return 'S'; if (q.lo < q.hi && (feq(q.lo, e.lo) !== feq(q.hi, e.hi))) return 'O1'; }
-      if (ineq && same(n, lohi)) return 'N';
+      if (ineq && same(n, lohi)) { var lets = String(resp).replace(/\\mathbb\{[A-Z]\}|\\[a-zA-Z]+/g, ' ').match(/[a-zA-Z]/g) || []; return lets.length && lets.every(function (c2) { return c2 === e.v; }) ? 'Nr' : 'N'; } // Nr: the right letter, only the set notation slips
       if (n.length === 1) return 'L';
       if (n.length >= 2 && n.some(function (v) { return feq(v, e.lo) || feq(v, e.hi); })) return 'H';
       return 'X';
     }
-    var T2 = { 'R O1': 's', 'R E': 's', 'E E': 's', 'R Er': 'g', 'E Er': 'g', 'Er Er': 'g', 'R X': 'g', 'R N': 'g', 'R B': 'g', 'R H': 'g', 'R L': 'g', 'N N': 'g', 'B B': 'g', 'E H': 'g',
+    var T2 = { 'S O1': 'g', 'S X': 'g', 'S H': 'g', 'S L': 'g', 'S N': 'g', 'S B': 'g', 'Nr Nr': 's', 'R Nr': 's', 'Nr N': 'g', 'R O1': 's', 'R E': 's', 'E E': 's', 'R Er': 'g', 'E Er': 'g', 'Er Er': 'g', 'R X': 'g', 'R N': 'g', 'R B': 'g', 'R H': 'g', 'R L': 'g', 'N N': 'g', 'B B': 'g', 'E H': 'g',
       'E L': 'w', 'L L': 'w', 'X X': 'w', 'H H': 'w', 'H X': 'w', 'L X': 'w', 'H L': 'w' };
     var CODE = { s: 'dr-pair-close', g: 'dr-pair-part', w: 'dr-pair-wrong' };
     return function (resp) {
@@ -319,6 +322,18 @@
       /* values typed without braces ("8" or "2, 5"): only right values earn the braces nudge (2/3 on a test); other values are
          checked as the list they are (Ryan, 2026-12-08: a domain of "8" for 0 ≤ h ≤ 3 was kept at 2/3 as "set-no-braces") */
       if (!r.ok && r.why === 'no-braces') { var rb = parseSet('\\{' + String(resp) + '\\}'); if (rb.ok && !setEq(rb.set, T)) r = rb; }
+      /* a list written in round or square brackets, or in brackets inside braces, with the right values (Ryan, 2026-12-09,
+         Unit 5 Q1(b): Cohen, Chloe 2/3; Malia (out of order), Jesse (a value repeated), Oliver ({( … )}) 1/3) */
+      if (T.kind === 'list' && T.vals.length > 1 && /[()\[\]]/.test(String(resp)) && !(r.ok && setEq(r.set, T))) {
+        var raw = String(resp), bare = raw.replace(/\\(left|right)\.?/g, '').replace(/\\[lr]brace/g, '').replace(/\\[{}]/g, '');
+        if (/^\s*[{(\[]*\s*-?\d[\d.,\s-]*[)\]}]*\s*$/.test(bare.replace(/\s/g, ''))) {
+          var got = (bare.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+          if (got.length && setEq({ kind: 'list', vals: uniq(got) }, T)) {
+            var tidy = got.length === T.vals.length && got.every(function (x, i) { return i === 0 || x > got[i - 1]; }) && !/[{\\]/.test(raw.replace(/\\(left|right)\.?/g, '').replace(/^\s*/, '').replace(/\\lbrace|\\rbrace|\\\{|\\\}/g, '{'));
+            return wrong(tidy ? 'set-parens' : 'set-parens-messy', 'Right values — a list goes in braces: ' + t('\\{\ \}') + ', not round brackets.');
+          }
+        }
+      }
       if (!r.ok) return form(r.why === 'empty' ? 'empty' : 'set-' + r.why, WHY[r.why] || WHY.unreadable);
       if (setEq(r.set, T)) {
         if (r.v && V && r.v !== V) return form('set-letter', 'Right set — but use the variable ' + t(V) + ' here.');
@@ -437,7 +452,7 @@
     return K.P.math(prompt, K.pairs(pairs, opt), keyTex, sol, hints, text, { keys: 'pairs', placeholder: 'e.g. {(1, 4), (2, 7)}' });
   };
   HW.addCodes({
-    'dr-pair-close': 'Domain and range nearly right (one end value off, or end values listed)', 'dr-pair-part': 'Domain or range right, or the right end values badly written', 'dr-pair-wrong': 'Domain and range values wrong',     'set-endpoint': 'Endpoint included/excluded wrong', 'set-swap': 'Gave the range for the domain (or reverse)', 'set-discrete': 'Used an interval for separate points', 'set-continuous': 'Listed values for a continuous set',
+    'set-parens': 'List in round brackets instead of braces', 'set-parens-messy': 'List in brackets, also out of order or repeated',     'dr-pair-close': 'Domain and range nearly right (one end value off, or end values listed)', 'dr-pair-part': 'Domain or range right, or the right end values badly written', 'dr-pair-wrong': 'Domain and range values wrong',     'set-endpoint': 'Endpoint included/excluded wrong', 'set-swap': 'Gave the range for the domain (or reverse)', 'set-discrete': 'Used an interval for separate points', 'set-continuous': 'Listed values for a continuous set',
     'set-missing': 'Left values out of the set', 'set-extra': 'Extra values in the set', 'set-values': 'Wrong set', 'set-arrow': 'Misread an arrow / end point', 'set-tag': 'Set notation without x ∈ R', 'set-letter': 'Wrong variable letter', 'set-form': 'Not in the requested notation',
     'sol-missing': 'Missed a solution', 'sol-extra': 'Extra solution', 'sol-sign': 'Solutions with the wrong sign', 'pairs-flip': 'Ordered pairs backwards', 'pairs-missing': 'Missing ordered pairs', pairs: 'Wrong ordered pairs'
   });

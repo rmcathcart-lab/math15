@@ -1712,4 +1712,7 @@
   /* Math 15 Unit 5 domain and range in two boxes (js/relfn.js K.drPair, Ryan 2026-12-08): close 2/3, part 1/3, wrong 0;
      a garbled set (braces that don't match) earns nothing (Jackson, William: Ryan's 0). */
   (function (P) { P.small['dr-pair-close'] = 1; P.big['dr-pair-part'] = 1; })(HW.PARTIAL);
+  /* Ryan's Unit 5 hand marks, 2026-12-09: a list in round brackets 2/3 (messier 1/3), an intercept in braces 2/3, a story stage one
+     gridline off 2/3, a "steady" stage drawn bent 2/3 */
+  (function (P) { P.small['set-parens'] = 1; P.big['set-parens-messy'] = 1; P.small['int-brackets'] = 1; P.small['story-time-near'] = 1; P.small['story-steady'] = 1; })(HW.PARTIAL);
 })(window);

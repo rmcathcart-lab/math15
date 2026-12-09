@@ -44,6 +44,7 @@
   var HW = root.HW, ex = HW.ex, F = HW.fmt, K = HW.kit, P = K.P, t = K.t, ok = K.ok, wrong = K.wrong, form = K.form, S = HW.sets, DR = HW.draw, PL = HW.poly;
 
   HW.addCodes({
+    'int-brackets': 'Right intercept in braces or square brackets', 'story-time-near': 'Story stage one gridline off', 'story-steady': 'Steady stage drawn as a bent line',
     'u5t-plot-swap': 'Plotted every point as (y, x)', 'u5t-plot-one-swap': 'One point plotted as (y, x)', 'u5t-plot-one-sign': 'One point with a sign slip',
     'u5t-plot-shift': 'Plotted the pattern one figure to the left (started at Figure 0)', 'u5t-read-swap': 'Read the wrong axis (input and output swapped)',
     'u5t-read-point': 'Read the graph at the wrong point', 'u5t-dir-one': 'Increasing / decreasing / constant: one interval wrong', 'u5t-dir': 'Increasing / decreasing / constant: several intervals wrong',
@@ -286,7 +287,16 @@
       if (!ph.phases.length) return wrong('story-lines', 'Draw the graph as a line: tap where it starts, then each corner in turn, and tap the last point again to finish.');
       var Gs = groupsOf(resp);
       if (spec.prep) Gs = spec.prep(Gs);
-      return base(simple(Gs));
+      var r = base(simple(Gs));
+      /* Ryan, 2026-12-09 (Unit 5 Q14): a stage that ends one gridline (spec.near) early or late earns 2/3 (Ygie, Oliver,
+         Jesse); a "steady rate" stage drawn as a bent line earns 2/3 (Kanini) — it used to pass, as only its ends were checked */
+      if (r.v !== 'correct' && r.code === 'story-time' && spec.near && K.graphStory(Object.assign({}, spec, { tol: spec.near }))(simple(Gs)).v === 'correct')
+        return wrong('story-time-near', r.hint + ' (You are one gridline off.)');
+      if (r.v === 'correct' && spec.steady) {
+        var bent = Gs.filter(function (g) { return g.segs.length > 1 && g.segs.some(function (p) { return Math.abs(p.m - g.segs[0].m) > 1e-6 * Math.max(1, Math.abs(g.segs[0].m)); }); })[0];
+        if (bent) return wrong('story-steady', 'Each stage happens at a steady rate, so draw it as one straight line — yours bends between ' + t(nT(bent.x0)) + ' and ' + t(nT(bent.x1)) + ' min.');
+      }
+      return r;
     };
   }
 
@@ -362,6 +372,9 @@
         var v = parseNum(s.replace(/^[a-zA-Z]\s*=\s*/, ''));
         if (v != null && same(v, want[keep])) return form('int-value-not-point', 'Right value — now write the intercept as an ordered pair, like ' + sample + '.');
         if (v != null) return wrong('value', 'Write the intercept as an ordered pair, like ' + sample + ', and check the value where the graph meets the ' + onAx + '.');
+        // the right point in braces or square brackets: 2/3 (Ryan, 2026-12-09: Peyton {−4, 0} and {0, −2})
+        var nb = s.replace(/\\(left|right)\.?/g, '').replace(/\\[lr]brace|\\[{}]|\\[lr]brack|[{}\[\]]/g, '');
+        if (/\\[lr]brace|\\[{}]|[{}\[\]]/.test(s) && /^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/.test(nb)) { var nn = nb.match(/-?\d+(\.\d+)?/g).map(Number); if (same(nn[0], want[0]) && same(nn[1], want[1])) return wrong('int-brackets', 'Right point — an ordered pair goes in round brackets, like ' + sample + '.'); }
         return form('int-unreadable', 'Write the point as an ordered pair in brackets, like ' + sample + '.');
       }
       if (L.pairs.length !== 1) return form('int-one', 'Type just one ordered pair here.');
@@ -1025,6 +1038,7 @@
           var a = s.a, b = s.b, c = s.c, D = s.D, tot = a + b + c, X = Math.ceil((tot + 2) / 4) * 4, bath = s.kind === 'bath', gy = bath ? (D % 6 === 0 ? 6 : D % 5 === 0 ? 5 : 4) : 20, Y = D + gy * 2;
           var st = bath ? ['filling', 'soaking', 'draining'] : ['rising', 'staying at the same height', 'coming down'], u = bath ? 'cm' : 'm';
           var chk = story({ phases: [{ dir: 'up', text: st[0], x0: 0, x1: a, y1: D }, { dir: 'flat', text: st[1], x1: a + b, y0: D, y1: D }, { dir: 'down', text: st[2], x1: tot, y1: 0 }], start: 0, startHint: 'The graph starts at ' + t('0') + (bath ? ' cm: the tub is empty at time 0.' : ' m: the balloon starts on the ground.'), end: 0, endHint: 'It ends back at ' + t('0') + '.', xUnit: 'min', yUnit: u,
+            near: 2, steady: true,
             prep: function (Gs) { Gs = Gs.slice(); if (Gs.length > 1 && Gs[Gs.length - 1].dir === 'flat' && Math.abs(Gs[Gs.length - 1].y0) < 1e-9) Gs.pop(); return Gs; } });
           var inp = { x: [0, X], y: [0, Y], grid: 2, gridY: gy, labels: 4, labelsX: 4, labelsY: gy * (Y / gy > 8 ? 2 : 1), firstQuadrant: true, xName: 't', yName: bath ? 'd' : 'h', xTitle: 'Time (min)', yTitle: bath ? 'Water depth (cm)' : 'Height (m)', unitX: 340 / X, unitY: 220 / Y,
             snapX: 2, snapY: gy, defaultEnd: 'none', tools: ['line'], max: 400, help: 'Tap where the graph starts, then each corner in turn, left to right; tap the last point again to finish.' };
